@@ -850,5 +850,56 @@
       "UC",
       "CSU"
     ]
+  },
+  {
+    "school": "Riverside City College",
+    "school_type": "community_college",
+    "code": "STAT-C1000",
+    "title": "Introduction to Statistics",
+    "units": 4.0,
+    "level": "lower",
+    "prerequisites": "Placement as determined by the college\u2019s multiple measures assessment\nprocess or completion of a course taught at or above the level of intermediate algebra.",
+    "description": "This course is an introduction to statistical thinking and processes,\nincluding methods and concepts for discovery and decision-making using data. Topics\ninclude descriptive statistics; probability and sampling distributions; statistical\ninference; correlation and linear regression; analysis of variance, chi-squared, and\nt-tests; and application of technology for statistical analysis, including the interpretation\nof the relevance of the statistical findings. Students apply methods and processes\nto applications using data from a broad range of disciplines. Students may not receive\ncredit for both STAT-C1000 and STAT-C1000H. 72.00 hours lecture. (Letter grade or\nPass/No Pass option)",
+    "catalog_year": "2026-2027",
+    "source": "rcc_stat_2026.txt",
+    "verbatim_ok": true,
+    "transfers_to": [
+      "UC",
+      "CSU"
+    ]
+  },
+  {
+    "school": "Riverside City College",
+    "school_type": "community_college",
+    "code": "STAT-C1000H",
+    "title": "Introduction to Statistics - Honors",
+    "units": 4.0,
+    "level": "lower",
+    "prerequisites": "Placement as determined by the college\u2019s multiple measures assessment\nprocess or completion of a course taught at or above the level of intermediate algebra.",
+    "description": "This course is an introduction to statistical thinking and processes,\nincluding methods and concepts for discovery and decision-making using data. Topics\ninclude descriptive statistics; probability and sampling distributions; statistical\ninference; correlation and linear regression; analysis of variance, chi-squared, and\nt-tests; and application of technology for statistical analysis including the\ninterpretation of the relevance of the statistical findings. Students apply methods\nand processes to applications using data from a broad range of disciplines. This is\nan honors course.\nAs Honors, this course offers an enriched experience for accelerated students through\nlimited class size; seminar format; focus on primary texts; and application of higher\nlevel critical thinking skills. Students may not receive credit for both STAT-C1000\nand STAT-C1000H. 72.00 hours lecture. (Letter grade or Pass/No Pass option)",
+    "catalog_year": "2026-2027",
+    "source": "rcc_stat_2026.txt",
+    "verbatim_ok": true,
+    "transfers_to": [
+      "UC",
+      "CSU"
+    ]
+  },
+  {
+    "school": "Riverside City College",
+    "school_type": "community_college",
+    "code": "STAT-13",
+    "title": "Introduction to Statistics With Embedded Support",
+    "units": 6.0,
+    "level": "lower",
+    "prerequisites": "Placement as determined by the college\u2019s multiple measures assessment\nprocess or completion of a course taught at or above the level of intermediate algebra.",
+    "description": "This course is an introduction to statistical thinking and processes,\nincluding methods and concepts for discovery and decision-making using data. Topics\ninclude descriptive statistics; probability and sampling distributions; statistical\ninference; correlation and linear regression; analysis of variance, chi-squared, and\nt-tests; and application of technology for statistical analysis including the interpretation\nof the relevance of the statistical findings. Students apply methods and processes\nto applications using data from a broad range of disciplines. This course has embedded\nsupport.\n108.00 hours lecture. (Letter grade or Pass/No Pass option)",
+    "catalog_year": "2026-2027",
+    "source": "rcc_stat_2026.txt",
+    "verbatim_ok": true,
+    "transfers_to": [
+      "UC",
+      "CSU"
+    ]
   }
 ]

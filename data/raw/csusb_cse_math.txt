@@ -1,0 +1,131 @@
+California State University, San Bernardino: lower-division (1000-2999) CSE and MATH courses.
+Copied from https://catalog.csusb.edu/coursesaz/cse/ and https://catalog.csusb.edu/coursesaz/math/ on 2026-11-29 (current catalog).
+
+CSE 1100. Critical Thinking Through Computer Programming. Units: 3
+Introduction to computational thinking and computer programming with the easy-to-learn Python programming language. Development of critical thinking and logical reasoning through collaborative problem solving with computer programming. An introductory programming course suitable for liberal arts and sciences students. Two hours lecture and two hours activity laboratory. Materials fee required. Satisfies GE A3/1B, Digital Life pathway.
+
+CSE 1110L. Data Analysis Laboratory Using Spreadsheets. Unit: 1
+Introductory laboratory course to data analysis using spreadsheet software. Data Analysis is a fundamental methodology for studying physical and life sciences. Spreadsheets such as Microsoft Excel are widely used for data analysis in living and non-living systems. This course help students understand the core concepts of data analysis, learn to apply data analysis techniques, and become proficient in data analysis in the software environment. Suitable for anyone who seeks a working knowledge of data analysis, and for learners who want to consolidate their skills in spreadsheets. Satisfies GE B3/5C. Materials fee required.
+
+CSE 1120L. Scientific Simulation. Unit: 1
+Introductory course using computer simulation to enhance learning and understanding of real-world process operations, scientific principles, and theories. Learning of basic concepts, methods, and procedures of computer simulation to imitate, explore, and understand theories and processes in the physical and life sciences. Satisfies GE B3/5C. Materials fee required.
+
+CSE 1250. Programming Basics. Units: 4
+Programming techniques in an event-driven and object-oriented environment. Graphical user interfaces, controls, properties, procedures, and functions. Multiple forms, menus, file access, and applications. Three hours lecture and two hours activity laboratory. Materials fee required. Formerly CSE 125.
+
+CSE 1290. College Learning for Lives and Careers in the Information Age. Units: 3
+Reflection on the role of computer technology, digital devices, and smart electronics for living and learning in the information age. Examination of impact of technology on quality of life, appreciation of technological progress, understanding of responsibilities and awareness of drawbacks and dangers to interpersonal relationships. Topics include distance vs. face-to- face learning; communicating and socializing across distance vs. loss of human contact and social isolation; internet and smart technologies as causes for information overload and stress, and declining vs. newly emerging careers due to artificial intelligence. Formerly CSE 129.
+
+CSE 1300. Introduction to Data Science. Units: 3
+Introduction to data acquisition, data manipulation, data modeling, data mining, data analysis, data visualization, and data processing. Sampling and applications of basic techniques of data science. Satisfies GE B4/2.
+
+CSE 1300L. Introduction to Data Science Lab. Unit: 1
+Semester Corequisite: CSE 1300 Additional instruction and practice for students registered in CSE 1300. Targeted activities and exercises to enhance understanding of concepts from the companion class. Topics include: understanding data as means to describe phenomena, learning about different types of data, data collection through processes of data discovery and data mining, computer-aided exploration of data and data visualization, drawing conclusions from data to make diagnoses and predictions. Placement determined by campus placement standards and consultation with an adviser. Graded Credit/ No credit.
+
+CSE 2000Q2S. Computer Science II Semester Bridge. Units: 2
+Semester Prerequisite: CSE 201 with a grade of C or better This bridge course is a continuation of CSE 201 and will include content from CSE 202. Topics will include analysis of problems and the formulation, documentation and implementation of their solutions; an introduction to data structures with abstract data types; software engineering principles for both individual and group projects. The sequence CSE 201 and CSE 2000Q2S is equivalent to CSE 2010; students may not earn credit for both the sequence CSE 201 - CSE 2000Q2S and the semester course CSE 2010. Students who have completed CSE 202 may not earn credit for CSE 2000Q2S. One and half hours lecture and one hour lab per week for the duration of the semester. Department consent required.
+
+CSE 2010. Computer Science I. Units: 4
+Semester Prerequisite: CSE 1250 or Instructor consent. Quarter Prerequisite: satisfactory score on the Entry Level Mathematics examination, and either some prior computer programming experience or CSE 125 Computer software design, implementation, methods, and environments using a current high-level programming language. Survey of computers, applications, and other areas of computer science. Materials fee required. Formerly CSE 201 and CSE 202.
+
+CSE 2020. Computer Science II. Units: 4
+Semester Prerequisite: CSE 2010 with a grade of C or better and MATH 2372. Quarter Prerequisite: CSE 201 with a grade of C or better and MATH 272 Abstract data structures, including list, stack, queue, tree, and map, and their implementation, storage allocation, and associated applications; analysis of problems and formulation, documentation, and implementation of their solutions; software engineering principles. Materials fee required. Three hours lecture and two hours activity. Formerly CSE 330.
+
+CSE 2130. Machine Organization. Units: 3
+Semester Prerequisite: CSE 2010. Quarter Prerequisite: CSE 202 Number systems and data encoding, von Neumann computer architecture, instruction set architecture, addressing modes, arrays and records, subroutines and interrupts, I/O, assembly programming. Formerly CSE 313.
+
+MATH 1001L. Quantitative Reasoning Lab. Unit: 1
+Instruction and practice in quantitative reasoning. Topics include advanced place value reasoning, efficient estimation and mental computation, units of measure, advanced proportional reasoning, communicating quantitative information verbally and visually, mathematical technology. Activities may include computer-aided instruction. Placement determined by campus placement standards and consultation with an advisor. Recommended for students in General Education QR courses, statistics courses, or other quantitative methods courses in other disciplines. Graded Credit/No Credit.
+
+MATH 1101. Mathematics and Society. Units: 3
+Fundamentals of mathematics with applications to issues of personal and civic life. Personal finance, and topics such as voting and social choice, data science, chance. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. Placement determined by campus placement standards and advising. Satisfies GE B4/2.
+
+MATH 1102. Stretch Mathematics and Society A. Units: 3
+Fundamentals of mathematics with applications to issues of personal and civic life. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. First term of a two-term version of MATH 1101. Successful completion of the two-term sequence MATH 1102-1103 satisfies the GE B4/2. Placement determined by campus placement standards and consultation with an advisor. May not be taken for credit by students who have completed MATH 1101, 115, 116A or 117B. Graded A through C-/No Credit.
+
+MATH 1103. Stretch Mathematics and Society B. Units: 3
+Quarter Prerequisite: MATH 116A or MATH 117B Fundamentals of mathematics with applications to issues of personal and civic life. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. Second term of a two-term version of MATH 1101. Successful completion of the two-term sequence MATH 1102-1103 satisfies GE B4/2. Placement determined by campus placement standards and consultation with an advisor. May not be taken for credit by students who have completed MATH 1101, 115, 116B or 117C. Graded A through C-/No Credit.
+
+MATH 1104. Mathematics and Society with Support Lab. Units: 4
+Fundamentals of mathematics with applications to issues of personal and civic life. Personal finance, and topics such as voting and social choice, data science, and chance. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. Three hours lecture and three hours lab. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1101, MATH 1103 or Math 115. Graded A through C-/no credit. Satisfies GE B4/2.
+
+MATH 1201. Introduction to Statistical Thinking. Units: 3
+Introductory statistics with applications to a variety of disciplines. Critical thinking about real data, methods of analysis, and implications. Topics: collection, organization and representation of data, including sampling and experimental design; inferences, predictions, and arguments based on data, including correlation, confidence intervals, and hypothesis testing; and basic notions of chance and probability. Use of technology for displaying and analyzing data. Placement determined by campus placement standards and advising. Graded A through C-/No Credit. Satisfies GE B4/2.
+
+MATH 1202. Stretch Introduction to Statistical Thinking A. Units: 3
+Introductory statistics with applications to a variety of disciplines. Critical thinking about real data, methods of analysis, and implications. Use of technology for displaying and analyzing data. First term of a two-term version of MATH 1201. Successful completion of the two-term sequence MATH 1202-1203 satisfies GE B4/2. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1201 or Math 165. Graded A through C-/No Credit.
+
+MATH 1203. Stretch Introduction to Statistical Thinking B. Units: 3
+Introductory statistics with applications to a variety of disciplines. Critical thinking about real data, methods of analysis, and implications. Use of technology for displaying and analyzing data. Second term of a two-term version of MATH 1201. Successful completion of the two-term sequence MATH 1202-1203 satisfies GE B4/2. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1201 or Math 165. Graded A through C-/No Credit.
+
+MATH 1204. Introduction to Statistical Thinking with Support Lab. Units: 4
+Introductory statistics with applications to a variety of disciplines. Critical thinking about real data, methods of analysis, and implications. Topics: collection, organization and representation of data, including sampling and experimental design; inferences, predictions, and arguments based on data, including correlation, confidence intervals, and hypothesis testing; and basic notions of chance and probability. Use of technology for displaying and analyzing data. Three hours lecture and three hours lab. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1201, 1203 or 165. Graded A through C-/No Credit. Satisfies GE B4/2.
+
+MATH 1301. Modeling with Functions. Units: 3
+Algebraic and geometric concepts of functions of one variable, including linear, exponential, logarithmic, and power functions. Applications to business, government, science, and other fields. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. Placement determined by campus placement standards and advising. Previously offered as MATH 110, students may not receive credit for both. Graded A through C-/No Credit. Satisfies GE B4/2.
+
+MATH 1302. Stretch Modeling with Functions A. Units: 3
+Algebraic and geometric concepts of functions of one variable, including linear, exponential, logarithmic, and power functions. Applications to business, government, science, and other fields. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. First term of a two-term version of MATH 1301. Successful completion of the two-term sequence MATH 1302-1303 satisfies GE B4/2. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1301, Math 110, Math 111A or Math 112B. Graded A through C-/No Credit.
+
+MATH 1303. Stretch Modeling with Functions B. Units: 3
+Semester Prerequisite: MATH 1302 Algebraic and geometric concepts of functions of one variable, including linear, exponential, logarithmic, and power functions. Applications to business, government, science, and other fields. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. Second term of a two-term version of MATH 1301. Successful completion of the two-term sequence MATH 1302-1303 satisfies GE B4/2. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1301, Math 110, Math 111B or Math 112C. Graded A through C-/No Credit.
+
+MATH 1304. Modeling with Functions with Support Lab. Units: 4
+Algebraic and geometric concepts of functions of one variable, including linear, exponential, logarithmic, and power functions. Applications to business, government, science, and other fields. Use of spreadsheets and other technologies for visualization, experimentation, and problem solving. Three hours lecture and three hours lab. Placement determined by campus placement standards and advising. May not be taken for credit by students who have completed MATH 1301, 1303 or 110. Graded A through C-/No Credit. Satisfies GE B4/2.
+
+MATH 1401. Accelerated Preparation for Calculus. Units: 4
+An accelerated course covering the content of MATH 1402 and 1403 in one term. Algebraic and geometric concepts and skills needed for calculus. The algebra of functions, including linear, exponential, logarithmic, trigonometric, polynomial, and rational functions. Use of mathematical technologies for visualization, experimentation, and problem solving. Directed self-placement in this course is based on campus placement standards, mathematics department assessments, and advising. Formerly offered as the MATH 110, MATH 120 sequence. May not be taken for credit by students who have completed MATH 120 or MATH 1403. Graded A through C-/no credit. Satisfies GE Category B4.
+
+MATH 1402. Preparation for Calculus A. Units: 3
+Algebraic and geometric concepts and skills needed for calculus. The algebra of expressions, equations and functions, including linear, exponential, logarithmic, and polynomial functions. Use of mathematical technologies for visualization, experimentation, and problem solving. Directed self-placement in this course is based on campus placement standards, mathematics department assessments and consultation with an advisor. May not be taken for credit by students who have completed MATH 1401 or Math 120. Graded A through C-/no credit. Satisfies GE B4/2.
+
+MATH 1402L. Preparation for Calculus A Lab. Unit: 1
+Semester Corequisite: MATH 1402 Additional instruction in algebraic and geometric concepts and skills needed for calculus, including the algebra of expressions, equations and functions. Use of mathematical technologies for visualization, experimentation, and problem solving. Directed self-placement in this course is based on campus placement standards, mathematics department assessments and consultation with an advisor. May not be taken for credit by students who have completed MATH 1401, 1402, 1403 or Math 120. Graded credit/no credit.
+
+MATH 1403. Preparation for Calculus B. Units: 3
+Semester Prerequisite: MATH 1402 Algebraic and geometric concepts and skills needed for calculus. The algebra of functions, including linear, trigonometric functions, rational functions and their limits. Use of mathematical technologies for visualization, experimentation, and problem solving. Directed self-placement in this course is based on campus placement standards, mathematics department assessments and consultation with an advisor. May not be taken for credit by students who have completed MATH 1401 or Math 120. Graded A through C-/no credit. Satisfies GE B4/2.
+
+MATH 1403L. Preparation for Calculus B Lab. Unit: 1
+Semester Corequisite: MATH 1403 Additional instruction in algebraic and geometric concepts and skills needed for calculus, including including trigonometric functions, rational functions and their limits. Use of mathematical technologies for visualization, experimentation, and problem solving. Directed self-placement in this course is based on campus placement standards, mathematics department assessments and consultation with an advisor. May not be taken for credit by students who have completed MATH 1401, 1403 or Math 120. Graded credit/no credit.
+
+MATH 1501. Critical Thinking Through Applications of Mathematical Logic. Units: 3
+Analysis of formal and informal arguments from a wide range of examples drawn from everyday and mathematical contexts. Comparison of logic in natural and mathematical language. Inductive and deductive reasoning. Students will present and critique arguments in small peer groups. Formerly offered as MATH 180, students may not receive credit for both courses. Satisfies GE A3/1B.
+
+MATH 1601. Modeling with Calculus. Units: 3
+Semester Prerequisite: MATH 1301 or MATH 1303 or MATH 1401 or MATH 1402 or equivalent or satisfactory placement status Survey of differential and integral calculus with emphasis on conceptual understanding and modeling the world around us. Use of mathematical technologies for visualization, experimentation, and problem solving. Not a substitute for any course in the calculus sequence MATH 2210, MATH 2220, MATH 2310, MATH 2320. Satisfies GE B4/2.
+
+MATH 2210. Calculus I. Units: 4
+Semester Prerequisite: MATH 1401 or MATH 1403 or satisfactory score on department placement exam Differentiation of functions in one variable with an emphasis on conceptual understanding, problem solving, multidisciplinary applications, and use of technology for numerical methods and graphical representation. Topics will include limits, continuity, derivatives, modeling, optimization, and related rates. Additional topics include definite and indefinite integrals and the Fundamental Theorem of Calculus. Satisfies GE B4/2.
+
+MATH 2210L. Calculus I Lab. Unit: 1
+Semester Corequisite: MATH 2210 Additional instruction in algebraic and geometric concepts and skills needed for Calculus I. Use of mathematical technologies for visualization, experimentation, and problem solving. Recommended for students registered in MATH 2210. Directed self-placement in this course is based on campus placement standards, mathematics department assessments and consultation with an advisor. May not be taken for credit by students who have completed Math 211 or MATH 2210. Graded Credit/No Credit.
+
+MATH 2220. Calculus II. Units: 4
+Semester Prerequisite: MATH 2210 or MATH 2120Q2S with a grade of C- (1.7) or better Integration of functions in one variable with an emphasis on conceptual understanding, problem solving, multidisciplinary applications, and use of technology for numerical methods and graphical representation. Topics will include definite and indefinite integrals, applications of integration, modeling, techniques of integration, numerical integration, sequences and series, power series, parametric equations, and polar coordinates. Formerly offered as part of the MATH 211, 212, 213 sequence. Students may not earn credit for both MATH 213 and MATH 2220.
+
+MATH 2220L. Calculus II Lab. Unit: 1
+Semester Corequisite: MATH 2220 Additional instruction in algebraic and geometric concepts and skills needed for Calculus II. Use of mathematical technologies for visualization, experimentation, and problem solving. Recommended for students registered in MATH 2220. Directed self-placement in this course is based on campus placement standards, mathematics department assessments and consultation with an advisor. May not be taken for credit by students who have completed Math 212 or MATH 2220. Graded Credit/No Credit.
+
+MATH 2229L. Two-Dimensional Geometry Lab. Unit: 1
+Two-dimensional geometry using technology and hands-on constructions. Topics include Euclidean geometry constructions, transformations, graphs of functions, parametrized curves. Recommended for students in or preparing for calculus, MATH 3329, and future secondary teachers. Graded Credit/No Credit.
+
+MATH 2239L. Three-Dimensional Geometry Lab. Unit: 1
+Prerequisites: MATH 2229L. Graded Credit/No Credit Three-dimensional geometry using technology and hands-on constructions. Topics include lines and planes, polyhedra, curves and surfaces, graphs of functions of several variables, vector computations. Recommended for students in MATH 2310, MATH 2320, and future secondary teachers. Recommended.
+
+MATH 2265. Statistics with Applications. Units: 3
+Semester Prerequisite: MATH 2210 as a pre- or co-requisite. Quarter Prerequisite: MATH 211 as a pre- or co-requisite Acquisition, organization, evaluation, and visual representation of data. Multivariate data, correlation, and regression. Estimation of parameters. Inference, including classical hypothesis testing. Computer-based simulations and the use of resampling methods. Emphasis on applications to real data. Formerly MATH 262; students may not earn credit for both.
+
+MATH 2270. Differential Equations with Dynamical Systems I. Units: 3
+Semester Prerequisite: MATH 2310. Quarter Prerequisite: MATH 251 Differential equations theory and applications. First-order linear and nonlinear differential equations with analytic and numerical techniques. Planar and higher order systems of linear differential equations with constant coefficients. Slope fields and phase portraits. Formerly Math 270; students may not earn credit for both.
+
+MATH 2310. Applied Linear Algebra. Units: 4
+Semester Prerequisite: MATH 2210 with a grade of C- or better; and MATH 2220 as a pre- or co-requisite. Quarter Prerequisite: MATH 212 with a grade of C- or better Introduction to the algebra and geometry of vectors and matrices over the real numbers with an emphasis on conceptual understanding and applications. Topics will include solving systems of linear equations, linear transformations, eigenvalues and eigenvectors, vector products, orthogonal projections, and vector parametrizations of curves in two and three dimensions. Applications of these topics may include computer graphics, electrical networks, difference equations, dynamical systems, and economics. Students should expect to make appropriate use of technology for visualization and computation. Formerly part of MATH 251 and MATH 331; students may not earn credit for both MATH 2310 and MATH 331.
+
+MATH 2320. Multivariable Calculus. Units: 4
+Semester Prerequisite: MATH 2220 and MATH 2310 with a grade of C- or better. Quarter Prerequisite: MATH 251 and MATH 213 with a grade of C- or better An extension of the notions of differentiation and integration to functions of several variables, vector analysis, and applications. Applications of differentiation will include linear approximation, directional derivatives, and optimization. Applications of integration will include area, volume, and other physical applications such as centers of mass, work, and flux. The course culminates with important theorems in vector analysis, in particular, those of Gauss, Green, and Stokes. Formerly part of the MATH 251 and MATH 252 sequence; students may not earn credit for MATH 2320 and MATH 252.
+
+MATH 2372. Discrete Mathematics. Units: 3
+Semester Prerequisite: Completion of the Quantitative Reasoning General Education requirement. Quarter Prerequisite: Completion of the general education requirement in mathematics Introduction to the study and use of discrete mathematical structures including number systems and bases, propositional logic, sets, Boolean algebra, functions and relations, and induction. Additional topics may include graph theory and asymptotic notation as time permits. May not be counted toward fulfilling requirements in the mathematics major. Formerly Math 272. Formerly Math 2720. May not be taken for credit by students who have completed Math 272 or Math 2720.
+
+MATH 2900. Problem Solving and Mathematical Reasoning for Teachers I. Units: 4
+Semester Prerequisite: MATH 1401 or MATH 1403 or MATH 2210. Quarter Prerequisite: MATH 120 or MATH 211 Development of problem solving skills for future secondary teachers that foster mathematical habits of mind and practices. Incorporation of technological tools for teaching and learning secondary school mathematics. Emphasis on flexible thinking with a variety of strategies and representations. Topics include numerical reasoning, algebraic thinking, proportional reasoning and structure of number systems with connections to geometry. Formerly MATH 199 and MATH 299; students may not earn credit for both MATH 299 and MATH 2900. Graded ABC/NC.
