@@ -1,0 +1,1202 @@
+[
+  {
+    "name": "bench_01",
+    "student": "Synthetic Student 01",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "MATH-802",
+        "title": "Elementary Algebra Review - Factoring",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18B",
+        "title": "Java Programming: Advanced Objects",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "STAT-13",
+        "title": "Introduction to Statistics With Embedded Support",
+        "units": 6.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-11",
+        "title": "Computer Architecture and Organization: Assembly",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_02",
+    "student": "Synthetic Student 02",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "MATH-70A",
+        "title": "Foundations of Data Science",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5E",
+        "title": "Calculus for Business and Life Science with Embe",
+        "units": 6.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-20",
+        "title": "Systems Analysis and Design",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-17B",
+        "title": "C++ Programming: Advanced Objects",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-17A",
+        "title": "Programming Concepts and Methodology II: C++",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-63",
+        "title": "Introduction to Structured Query Language (SQL)",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-11",
+        "title": "College Algebra",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CIS-1A",
+        "title": "Introduction to Computer Information Systems",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_03",
+    "student": "Synthetic Student 03",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "MATH-26",
+        "title": "Math for Elementary School Teachers",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-2",
+        "title": "Differential Equations",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-20",
+        "title": "Systems Analysis and Design",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-139",
+        "title": "Corequisite Support for MATH-39",
+        "units": 2.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-10",
+        "title": "Precalculus",
+        "units": 5.0,
+        "grade": "C",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-9E",
+        "title": "BSTEM College Algebra with Embedded Support",
+        "units": 6.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-25E",
+        "title": "Mathematics for the Liberal Arts Student with Em",
+        "units": 5.0,
+        "grade": "C",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_04",
+    "student": "Synthetic Student 04",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "CSC-12",
+        "title": "PHP Dynamic Web Site Programming",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-139",
+        "title": "Corequisite Support for MATH-39",
+        "units": 2.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-70B",
+        "title": "Statistics for STEM",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-25E",
+        "title": "Mathematics for the Liberal Arts Student with Em",
+        "units": 5.0,
+        "grade": "A-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-112",
+        "title": "Corequisite Support for STAT C1000",
+        "units": 2.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-109",
+        "title": "Corequisite Support for MATH-9",
+        "units": 1.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-23",
+        "title": "Trigonometry & Precalculus",
+        "units": 6.0,
+        "grade": "C",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_05",
+    "student": "Synthetic Student 05",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "MATH-804",
+        "title": "Elementary Algebra Review - Graphing",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5",
+        "title": "Calculus for Business and Life Science",
+        "units": 4.0,
+        "grade": "C+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-25E",
+        "title": "Mathematics for the Liberal Arts Student with Em",
+        "units": 5.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5E",
+        "title": "Calculus for Business and Life Science with Embe",
+        "units": 6.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-36",
+        "title": "Trigonometry",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-101A",
+        "title": "Corequisite Support for Math C2210",
+        "units": 2.0,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-C2210H",
+        "title": "Calculus I: Early Transcendentals - Honors",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_06",
+    "student": "Synthetic Student 06",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "CSC-7",
+        "title": "Discrete Structures",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-20",
+        "title": "Systems Analysis and Design",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-9E",
+        "title": "BSTEM College Algebra with Embedded Support",
+        "units": 6.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-2",
+        "title": "Fundamentals of Systems Analysis",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18C",
+        "title": "Java Programming: Data Structures",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-36",
+        "title": "Trigonometry",
+        "units": 4.0,
+        "grade": "B-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "ENG-1A",
+        "title": "English Composition",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": false
+      }
+    ]
+  },
+  {
+    "name": "bench_07",
+    "student": "Synthetic Student 07",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "CIS-1A",
+        "title": "Introduction to Computer Information Systems",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "STAT-C1000",
+        "title": "Introduction to Statistics",
+        "units": 4.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-70A",
+        "title": "Foundations of Data Science",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18A",
+        "title": "Java Programming: Objects",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_08",
+    "student": "Synthetic Student 08",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "MATH-9E",
+        "title": "BSTEM College Algebra with Embedded Support",
+        "units": 6.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-1AE",
+        "title": "Calculus I: Early Transcendentals \u2013 Embedded Sup",
+        "units": 6.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-11",
+        "title": "Computer Architecture and Organization: Assembly",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-125",
+        "title": "Corequisite Support for MATH-25",
+        "units": 2.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-803",
+        "title": "Elementary Algebra Review - Equation Solving",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-12",
+        "title": "PHP Dynamic Web Site Programming",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-7",
+        "title": "Discrete Structures",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-109",
+        "title": "Corequisite Support for MATH-9",
+        "units": 1.0,
+        "grade": "B+",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_09",
+    "student": "Synthetic Student 09",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "CSC-2",
+        "title": "Fundamentals of Systems Analysis",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-11E",
+        "title": "College Algebra with Embedded Support",
+        "units": 6.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-8",
+        "title": "Programming Concepts: Python",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-801",
+        "title": "Elementary Algebra Review - Algebraic Expression",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-25",
+        "title": "Mathematics for the Liberal Arts Student",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_10",
+    "student": "Synthetic Student 10",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "STAT-C1000H",
+        "title": "Introduction to Statistics - Honors",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CIS-30A",
+        "title": "Introduction to Python Programming",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-61",
+        "title": "Introduction to Database Theory",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "COM-1",
+        "title": "Public Speaking",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": false
+      },
+      {
+        "code": "MATH-25E",
+        "title": "Mathematics for the Liberal Arts Student with Em",
+        "units": 5.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-11",
+        "title": "Computer Architecture and Organization: Assembly",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5E",
+        "title": "Calculus for Business and Life Science with Embe",
+        "units": 6.0,
+        "grade": "B-",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-9",
+        "title": "BSTEM College Algebra",
+        "units": 5.0,
+        "grade": "C+",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-804",
+        "title": "Elementary Algebra Review - Graphing",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_11",
+    "student": "Synthetic Student 11",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "CSC-62",
+        "title": "Microsoft Access",
+        "units": 3.0,
+        "grade": "C+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-5",
+        "title": "Programming Concepts and Methodology I:C++",
+        "units": 4.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5E",
+        "title": "Calculus for Business and Life Science with Embe",
+        "units": 6.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18A",
+        "title": "Java Programming: Objects",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-109",
+        "title": "Corequisite Support for MATH-9",
+        "units": 1.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-9E",
+        "title": "BSTEM College Algebra with Embedded Support",
+        "units": 6.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_12",
+    "student": "Synthetic Student 12",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "CSC-17C",
+        "title": "C++ Programming: Data Structures",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-17B",
+        "title": "C++ Programming: Advanced Objects",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5",
+        "title": "Calculus for Business and Life Science",
+        "units": 4.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18C",
+        "title": "Java Programming: Data Structures",
+        "units": 3.0,
+        "grade": "A-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-70A",
+        "title": "Foundations of Data Science",
+        "units": 3.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-5",
+        "title": "Programming Concepts and Methodology I:C++",
+        "units": 4.0,
+        "grade": "B-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "ART-1",
+        "title": "Art History",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": false
+      }
+    ]
+  },
+  {
+    "name": "bench_13",
+    "student": "Synthetic Student 13",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "PHY-4A",
+        "title": "Mechanics",
+        "units": 4.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": false
+      },
+      {
+        "code": "MATH-802",
+        "title": "Elementary Algebra Review - Factoring",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-62",
+        "title": "Microsoft Access",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-112",
+        "title": "Corequisite Support for STAT C1000",
+        "units": 2.0,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CIS-30A",
+        "title": "Introduction to Python Programming",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-139",
+        "title": "Corequisite Support for MATH-39",
+        "units": 2.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "STAT-13",
+        "title": "Introduction to Statistics With Embedded Support",
+        "units": 6.0,
+        "grade": "B",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "STAT-C1000",
+        "title": "Introduction to Statistics",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_14",
+    "student": "Synthetic Student 14",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "CSC-2",
+        "title": "Fundamentals of Systems Analysis",
+        "units": 3.0,
+        "grade": "C+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-61",
+        "title": "Introduction to Database Theory",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-62",
+        "title": "Microsoft Access",
+        "units": 3.0,
+        "grade": "C+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-6",
+        "title": "Discrete Mathematics for Computer Science",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-9",
+        "title": "BSTEM College Algebra",
+        "units": 5.0,
+        "grade": "B-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CIS-1A",
+        "title": "Introduction to Computer Information Systems",
+        "units": 3.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-111",
+        "title": "Corequisite Support Course for MATH-11",
+        "units": 2.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-70B",
+        "title": "Statistics for STEM",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_15",
+    "student": "Synthetic Student 15",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "MATH-802",
+        "title": "Elementary Algebra Review - Factoring",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-C2210H",
+        "title": "Calculus I: Early Transcendentals - Honors",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-11E",
+        "title": "College Algebra with Embedded Support",
+        "units": 6.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-25",
+        "title": "Mathematics for the Liberal Arts Student",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_16",
+    "student": "Synthetic Student 16",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "MATH-139",
+        "title": "Corequisite Support for MATH-39",
+        "units": 2.0,
+        "grade": "A",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-3",
+        "title": "Linear Algebra",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-25E",
+        "title": "Mathematics for the Liberal Arts Student with Em",
+        "units": 5.0,
+        "grade": "C+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-1C",
+        "title": "Calculus III",
+        "units": 4.0,
+        "grade": "A",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "STAT-13",
+        "title": "Introduction to Statistics With Embedded Support",
+        "units": 6.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "ART-1",
+        "title": "Art History",
+        "units": 3.0,
+        "grade": "C",
+        "term": "Spring 2025",
+        "in_catalog": false
+      },
+      {
+        "code": "MATH-26",
+        "title": "Math for Elementary School Teachers",
+        "units": 4.0,
+        "grade": "C+",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_17",
+    "student": "Synthetic Student 17",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "PSY-1",
+        "title": "General Psychology",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": false
+      },
+      {
+        "code": "MATH-101A",
+        "title": "Corequisite Support for Math C2210",
+        "units": 2.0,
+        "grade": "C+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-9",
+        "title": "BSTEM College Algebra",
+        "units": 5.0,
+        "grade": "C",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18B",
+        "title": "Java Programming: Advanced Objects",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CIS-1A",
+        "title": "Introduction to Computer Information Systems",
+        "units": 3.0,
+        "grade": "C+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-12",
+        "title": "PHP Dynamic Web Site Programming",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-1C",
+        "title": "Calculus III",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Fall 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-C2210H",
+        "title": "Calculus I: Early Transcendentals - Honors",
+        "units": 4.0,
+        "grade": "C",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_18",
+    "student": "Synthetic Student 18",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "MATH-105",
+        "title": "Corequisite Support for Math 5",
+        "units": 2.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-803",
+        "title": "Elementary Algebra Review - Equation Solving",
+        "units": 3.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5",
+        "title": "Calculus for Business and Life Science",
+        "units": 4.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-125",
+        "title": "Corequisite Support for MATH-25",
+        "units": 2.0,
+        "grade": "C",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-12",
+        "title": "PHP Dynamic Web Site Programming",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-111",
+        "title": "Corequisite Support Course for MATH-11",
+        "units": 2.0,
+        "grade": "B+",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-20",
+        "title": "Systems Analysis and Design",
+        "units": 3.0,
+        "grade": "A",
+        "term": "Fall 2025",
+        "in_catalog": true
+      }
+    ]
+  },
+  {
+    "name": "bench_19",
+    "student": "Synthetic Student 19",
+    "school": "Riverside City College",
+    "target_school": "UC Riverside",
+    "courses": [
+      {
+        "code": "MATH-1AE",
+        "title": "Calculus I: Early Transcendentals \u2013 Embedded Sup",
+        "units": 6.0,
+        "grade": "B+",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-18C",
+        "title": "Java Programming: Data Structures",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "CSC-12",
+        "title": "PHP Dynamic Web Site Programming",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-803",
+        "title": "Elementary Algebra Review - Equation Solving",
+        "units": 3.0,
+        "grade": "B-",
+        "term": "Spring 2025",
+        "in_catalog": true
+      },
+      {
+        "code": "PHY-4A",
+        "title": "Mechanics",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": false
+      }
+    ]
+  },
+  {
+    "name": "bench_20",
+    "student": "Synthetic Student 20",
+    "school": "Riverside City College",
+    "target_school": "CSU San Bernardino",
+    "courses": [
+      {
+        "code": "CSC-5",
+        "title": "Programming Concepts and Methodology I:C++",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-10",
+        "title": "Precalculus",
+        "units": 5.0,
+        "grade": "A-",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-803",
+        "title": "Elementary Algebra Review - Equation Solving",
+        "units": 3.0,
+        "grade": "B",
+        "term": "Fall 2024",
+        "in_catalog": true
+      },
+      {
+        "code": "MATH-5",
+        "title": "Calculus for Business and Life Science",
+        "units": 4.0,
+        "grade": "B",
+        "term": "Spring 2025",
+        "in_catalog": true
+      }
+    ]
+  }
+]

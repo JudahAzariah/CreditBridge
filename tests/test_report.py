@@ -327,3 +327,39 @@ def test_assign_splits_is_exactly_30_percent_and_stable():
     assert sum(v == "tune" for v in halves.values()) == round(0.3 * 37)
     assert evaluate.assign_splits(reversed(codes)) == halves                 # order does not matter
     assert evaluate.assign_splits(["CSC-5", "csc 5"]) == {"CSC5": "report"}  # same course, one key
+
+
+# --- end-to-end benchmark helpers ------------------------------------------------------
+from creditbridge import benchmark  # noqa: E402
+
+
+def _catalog(n=12):
+    return [_course(f"CSC-{i}", 3) for i in range(1, n + 1)]
+
+
+def test_benchmark_plans_are_reproducible_and_well_formed():
+    a = benchmark.plan("bench_01", _catalog(), school="A College", target_school="B Univ", seed=5)
+    b = benchmark.plan("bench_01", _catalog(), school="A College", target_school="B Univ", seed=5)
+    assert a == b and 4 <= len(a.courses) <= 9
+    assert all(c.grade in benchmark.GRADES and c.term in benchmark.TERMS for c in a.courses)
+    assert benchmark.TranscriptPlan.from_dict(a.to_dict()) == a
+
+
+def test_extraction_score_counts_matches_fields_and_mistakes():
+    p = benchmark.TranscriptPlan("t", "S", "Riverside City College", "UC Riverside", [
+        benchmark.PlannedCourse("CSC-5", "Programming I", 4.0, "A", "Fall 2024"),
+        benchmark.PlannedCourse("MATH-10", "Precalculus", 5.0, "B", "Fall 2024"),
+        benchmark.PlannedCourse("ENG-1A", "English", 4.0, "A-", "Spring 2025", in_catalog=False)])
+    tr = Transcript(school="Riverside City College", courses=[
+        TranscriptCourse(code="CSC 5", title="Programming I", units=4.0, grade="A", term="Fall 2024"),
+        TranscriptCourse(code="MATH-10", title="Precalculus", units=3.0, grade="B", term="Fall 2024"),
+        TranscriptCourse(code="CSC-99", title="Invented", units=3.0, grade="A", term="Fall 2024")])
+    s = benchmark.score_extraction(p, tr)
+    assert (s.expected, s.extracted, s.matched, s.units_ok, s.grade_ok, s.term_ok) == (3, 3, 2, 1, 2, 2)
+    assert s.missing == ["ENG-1A"] and s.extra == ["CSC-99"] and s.school_ok
+    assert s.recall == pytest.approx(2 / 3) and s.precision == pytest.approx(2 / 3)
+
+
+def test_percentile_nearest_rank():
+    assert benchmark.percentile([], 50) is None
+    assert benchmark.percentile([5, 1, 3], 50) == 3 and benchmark.percentile(list(range(1, 11)), 90) == 9

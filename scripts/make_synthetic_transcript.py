@@ -18,31 +18,27 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
 from creditbridge import catalog_ingest, config
+from creditbridge.benchmark import GRADES, TERMS, PlannedCourse, TranscriptPlan
 
-GRADES = ["A", "A", "A-", "B+", "B", "B", "B-", "C+", "C"]
-TERMS = ["Fall 2024", "Spring 2025", "Fall 2025", "Spring 2026"]
-
-
-def make(school: str, courses, out: Path, student: str = "Alex Synthetic", seed: int = 7) -> Path:
-    rng = random.Random(seed)
+def draw(p: TranscriptPlan, out: Path) -> Path:
+    """Print a planned transcript to PDF. Everything printed comes from the plan."""
     c = canvas.Canvas(str(out), pagesize=letter)
     w, h = letter
     y = h - 60
     c.setFont("Helvetica-Bold", 14)
-    c.drawString(50, y, f"{school.upper()} - UNOFFICIAL TRANSCRIPT")
+    c.drawString(50, y, f"{p.school.upper()} - UNOFFICIAL TRANSCRIPT")
     y -= 18
     c.setFont("Helvetica-Oblique", 9)
     c.drawString(50, y, "SYNTHETIC TEST DOCUMENT - generated for CreditBridge, not a real student record")
     y -= 26
     c.setFont("Helvetica", 10)
-    c.drawString(50, y, f"Student: {student}")
+    c.drawString(50, y, f"Student: {p.student}")
     y -= 14
-    c.drawString(50, y, f"Institution: {school}")
+    c.drawString(50, y, f"Institution: {p.school}")
     y -= 28
-
     by_term: dict[str, list] = {}
-    for i, course in enumerate(courses):
-        by_term.setdefault(TERMS[min(i // 3, len(TERMS) - 1)], []).append(course)
+    for course in p.courses:
+        by_term.setdefault(course.term, []).append(course)
     total = 0.0
     for term, items in by_term.items():
         c.setFont("Helvetica-Bold", 11)
@@ -50,18 +46,26 @@ def make(school: str, courses, out: Path, student: str = "Alex Synthetic", seed:
         y -= 16
         c.setFont("Helvetica", 10)
         for course in items:
-            units = course.units or 3.0
-            total += units
+            total += course.units
             c.drawString(60, y, course.code)
             c.drawString(150, y, course.title[:48])
-            c.drawRightString(470, y, f"{units:.1f}")
-            c.drawString(495, y, rng.choice(GRADES))
+            c.drawRightString(470, y, f"{course.units:.1f}")
+            c.drawString(495, y, course.grade)
             y -= 14
         y -= 10
     c.setFont("Helvetica-Bold", 10)
     c.drawString(50, y, f"Total units earned: {total:.1f}")
     c.save()
     return out
+
+
+def make(school: str, courses, out: Path, student: str = "Alex Synthetic", seed: int = 7) -> Path:
+    """Transcript of the given catalog courses, three per term, with seeded grades."""
+    rng = random.Random(seed)
+    p = TranscriptPlan(name=out.stem, student=student, school=school, target_school="", courses=[
+        PlannedCourse(code=c.code, title=c.title[:48], units=float(c.units or 3.0), grade=rng.choice(GRADES),
+                      term=TERMS[min(i // 3, len(TERMS) - 1)]) for i, c in enumerate(courses)])
+    return draw(p, out)
 
 
 def main() -> None:

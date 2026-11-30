@@ -41,7 +41,7 @@ Open `.env` and paste your Claude API key after `ANTHROPIC_API_KEY=`. Then check
 (no API key or internet needed; tests use a mock LLM and fictional schools):
 
 ```bash
-pytest -q          # expect: 88 passed
+pytest -q          # expect: 91 passed
 ```
 
 ## 2. Data
@@ -61,6 +61,8 @@ the bge-small embedding model, about 70 MB).
 | `data/ground_truth/rcc_to_ucr.csv` | 40 ASSIST rows (RCC → UCR) with provenance; see `data/ground_truth/README.md` |
 | `data/ground_truth/rcc_to_csusb.csv` | 46 ASSIST rows (RCC → CSUSB) with provenance |
 | `data/transcripts/synthetic_01.pdf` | A synthetic transcript (no real student data) |
+| `data/transcripts/bench/` | 20 synthetic benchmark transcripts and `manifest.json`, the answer key of what each prints |
+| `data/benchmarks/benchmark_results.md` | The latest end-to-end benchmark (time, cost, caching, extraction) |
 
 To rebuild the catalogs (about $0.80 of LLM calls in total):
 
@@ -196,6 +198,39 @@ combination rows, `--sequence-mode off|advise|decide`). Block-level on RCC → U
 accurate, 10% confidently wrong, 22% sent to an advisor. The judge reproduces 2 of the 4 required
 AND combinations exactly (MATH-11 + MATH-36 and MATH-9 + MATH-36 → MATH 005A).
 
+## 6. End-to-end benchmark: time and cost per transcript
+
+```bash
+python scripts/make_benchmark_set.py   # once: 20 transcripts in data/transcripts/bench/ + manifest.json
+python scripts/benchmark.py            # cold run, then warm run (about $1.40 of LLM calls)
+```
+
+Each synthetic transcript holds 4-9 real RCC courses (seeded, so the set is reproducible); about a
+third also hold one general-education course that is not in the catalog. Targets alternate UC
+Riverside and CSU San Bernardino. Every transcript goes through the whole pipeline. The benchmark
+uses its own verdict cache: the cold run starts empty, the warm run repeats the same transcripts
+with the cache the cold run filled. `manifest.json` is the answer key for scoring the LLM's
+transcript extraction.
+
+**Results on 2026-11-29** (20 transcripts, 130 courses; full table in
+`data/benchmarks/benchmark_results.md`):
+
+| | Cold cache | Warm cache |
+|---|---|---|
+| Upload to report, median | 8.3 s | 3.3 s |
+| 90th percentile / slowest | 13.6 s / 29.9 s | 4.0 s / 4.5 s |
+| Under 60 s | 20 of 20 | 20 of 20 |
+| Cost per transcript | $0.037 | $0.007 |
+| LLM calls / cache hits | 72 / 30 | 20 / 82 |
+| Errors | 0 | 0 |
+
+The cold run already reuses 30 verdicts, because later transcripts repeat courses that earlier
+ones judged. The warm run's remaining cost is the one transcript-extraction call per transcript,
+which is not cached. Transcript extraction matched the answer key exactly: every printed course
+was found (130 of 130, no extra courses), with units, grade and term all correct, and the source
+school was detected on all 20 transcripts. Report outcomes over the 130 courses: 35 match, 69 no
+equivalent, 26 advisor review.
+
 ## Known limitations
 
 - **Articulation gaps.** In the ground truth, `NONE` means "not on the agreement", which is not
@@ -232,14 +267,15 @@ creditbridge/
   sequence.py         block matching of flagged sequence courses against whole target sequences
   cache.py            SQLite cache of LLM verdicts, keyed by model + exact prompt
   report.py           transcript -> TransferReport -> Markdown; saved reports
-  evaluate.py         per-course and block-level scoring vs. ground truth (baseline or judge)
+  evaluate.py         per-course and block-level scoring vs. ground truth; paired significance tests
+  benchmark.py        synthetic transcript plans and extraction scoring for the end-to-end benchmark
   usage_log.py        SQLite log of every LLM call
   mock.py             regex stand-ins for the LLM, used only by tests
 app.py                Streamlit app: student pages + pipeline lab
 api.py                FastAPI endpoints
-scripts/              ingest_catalog, import_transferability, run_eval, compare_matchers,
-                      make_synthetic_transcript
-tests/                88 tests (mock LLM + fake Claude client), fictional fixture schools
+scripts/              ingest_catalog, import_transferability, run_eval, compare_matchers, benchmark,
+                      make_synthetic_transcript, make_benchmark_set
+tests/                91 tests (mock LLM + fake Claude client), fictional fixture schools
 data/raw/             catalog source text        data/catalogs/   extracted course records
 data/ground_truth/    ASSIST rows + provenance   data/transcripts/ synthetic transcripts
 ```

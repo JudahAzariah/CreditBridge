@@ -1,0 +1,1162 @@
+{
+  "date": "2026-11-29",
+  "model": "claude-sonnet-5-5",
+  "cold": {
+    "transcripts": 20,
+    "errors": 0,
+    "courses": 130,
+    "seconds_p50": 8.3,
+    "seconds_p90": 13.6,
+    "seconds_max": 29.9,
+    "under_target": 20,
+    "cost_total": 0.7357,
+    "cost_per_transcript": 0.0368,
+    "llm_calls": 72,
+    "cache_hits": 30,
+    "extraction_recall": 1.0,
+    "extraction_precision": 1.0,
+    "units_accuracy": 1.0,
+    "grade_accuracy": 1.0,
+    "term_accuracy": 1.0,
+    "school_detected": 20,
+    "statuses": {
+      "none": 69,
+      "advisor": 26,
+      "match": 35
+    }
+  },
+  "warm": {
+    "transcripts": 20,
+    "errors": 0,
+    "courses": 130,
+    "seconds_p50": 3.3,
+    "seconds_p90": 4.0,
+    "seconds_max": 4.5,
+    "under_target": 20,
+    "cost_total": 0.1403,
+    "cost_per_transcript": 0.007,
+    "llm_calls": 20,
+    "cache_hits": 82,
+    "extraction_recall": 1.0,
+    "extraction_precision": 1.0,
+    "units_accuracy": 1.0,
+    "grade_accuracy": 1.0,
+    "term_accuracy": 1.0,
+    "school_detected": 20,
+    "statuses": {
+      "none": 69,
+      "advisor": 26,
+      "match": 35
+    }
+  },
+  "rows_cold": [
+    {
+      "name": "bench_01",
+      "target": "UC Riverside",
+      "courses": 4,
+      "seconds": 29.9,
+      "cost_usd": 0.04224,
+      "llm_calls": 4,
+      "cache_hits": 0,
+      "statuses": {
+        "none": 2,
+        "advisor": 1,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_02",
+      "target": "CSU San Bernardino",
+      "courses": 8,
+      "seconds": 12.9,
+      "cost_usd": 0.09254,
+      "llm_calls": 9,
+      "cache_hits": 0,
+      "statuses": {
+        "match": 1,
+        "advisor": 3,
+        "none": 4
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_03",
+      "target": "UC Riverside",
+      "courses": 7,
+      "seconds": 10.3,
+      "cost_usd": 0.03997,
+      "llm_calls": 4,
+      "cache_hits": 0,
+      "statuses": {
+        "none": 5,
+        "match": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_04",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 8.3,
+      "cost_usd": 0.04946,
+      "llm_calls": 5,
+      "cache_hits": 0,
+      "statuses": {
+        "none": 5,
+        "match": 2
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_05",
+      "target": "UC Riverside",
+      "courses": 7,
+      "seconds": 9.4,
+      "cost_usd": 0.03341,
+      "llm_calls": 3,
+      "cache_hits": 0,
+      "statuses": {
+        "none": 5,
+        "match": 2
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_06",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 10.6,
+      "cost_usd": 0.06148,
+      "llm_calls": 6,
+      "cache_hits": 1,
+      "statuses": {
+        "match": 2,
+        "none": 2,
+        "advisor": 3
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_07",
+      "target": "UC Riverside",
+      "courses": 4,
+      "seconds": 13.6,
+      "cost_usd": 0.0571,
+      "llm_calls": 5,
+      "cache_hits": 0,
+      "statuses": {
+        "match": 2,
+        "none": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_08",
+      "target": "CSU San Bernardino",
+      "courses": 8,
+      "seconds": 7.3,
+      "cost_usd": 0.02797,
+      "llm_calls": 3,
+      "cache_hits": 3,
+      "statuses": {
+        "advisor": 1,
+        "match": 3,
+        "none": 4
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_09",
+      "target": "UC Riverside",
+      "courses": 5,
+      "seconds": 6.2,
+      "cost_usd": 0.0245,
+      "llm_calls": 3,
+      "cache_hits": 0,
+      "statuses": {
+        "none": 4,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 5,
+        "extracted": 5,
+        "matched": 5,
+        "units_ok": 5,
+        "grade_ok": 5,
+        "term_ok": 5,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_10",
+      "target": "CSU San Bernardino",
+      "courses": 9,
+      "seconds": 10.4,
+      "cost_usd": 0.05333,
+      "llm_calls": 5,
+      "cache_hits": 3,
+      "statuses": {
+        "match": 3,
+        "none": 3,
+        "advisor": 3
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 9,
+        "extracted": 9,
+        "matched": 9,
+        "units_ok": 9,
+        "grade_ok": 9,
+        "term_ok": 9,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_11",
+      "target": "UC Riverside",
+      "courses": 6,
+      "seconds": 6.4,
+      "cost_usd": 0.01611,
+      "llm_calls": 2,
+      "cache_hits": 1,
+      "statuses": {
+        "none": 4,
+        "match": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 6,
+        "extracted": 6,
+        "matched": 6,
+        "units_ok": 6,
+        "grade_ok": 6,
+        "term_ok": 6,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_12",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 8.3,
+      "cost_usd": 0.03982,
+      "llm_calls": 4,
+      "cache_hits": 3,
+      "statuses": {
+        "match": 5,
+        "none": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_13",
+      "target": "UC Riverside",
+      "courses": 8,
+      "seconds": 7.0,
+      "cost_usd": 0.01763,
+      "llm_calls": 2,
+      "cache_hits": 2,
+      "statuses": {
+        "advisor": 1,
+        "none": 6,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_14",
+      "target": "CSU San Bernardino",
+      "courses": 8,
+      "seconds": 5.6,
+      "cost_usd": 0.01649,
+      "llm_calls": 2,
+      "cache_hits": 5,
+      "statuses": {
+        "none": 6,
+        "advisor": 1,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_15",
+      "target": "UC Riverside",
+      "courses": 4,
+      "seconds": 2.9,
+      "cost_usd": 0.00572,
+      "llm_calls": 1,
+      "cache_hits": 2,
+      "statuses": {
+        "none": 3,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_16",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 7.4,
+      "cost_usd": 0.04822,
+      "llm_calls": 5,
+      "cache_hits": 1,
+      "statuses": {
+        "none": 2,
+        "match": 2,
+        "advisor": 3
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_17",
+      "target": "UC Riverside",
+      "courses": 8,
+      "seconds": 16.0,
+      "cost_usd": 0.05622,
+      "llm_calls": 4,
+      "cache_hits": 3,
+      "statuses": {
+        "advisor": 4,
+        "none": 2,
+        "match": 2
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_18",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 3.3,
+      "cost_usd": 0.00735,
+      "llm_calls": 1,
+      "cache_hits": 3,
+      "statuses": {
+        "none": 6,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_19",
+      "target": "UC Riverside",
+      "courses": 5,
+      "seconds": 11.2,
+      "cost_usd": 0.02989,
+      "llm_calls": 2,
+      "cache_hits": 1,
+      "statuses": {
+        "none": 3,
+        "advisor": 2
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 5,
+        "extracted": 5,
+        "matched": 5,
+        "units_ok": 5,
+        "grade_ok": 5,
+        "term_ok": 5,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_20",
+      "target": "CSU San Bernardino",
+      "courses": 4,
+      "seconds": 5.7,
+      "cost_usd": 0.01626,
+      "llm_calls": 2,
+      "cache_hits": 2,
+      "statuses": {
+        "match": 3,
+        "none": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    }
+  ],
+  "rows_warm": [
+    {
+      "name": "bench_01",
+      "target": "UC Riverside",
+      "courses": 4,
+      "seconds": 2.9,
+      "cost_usd": 0.00568,
+      "llm_calls": 1,
+      "cache_hits": 3,
+      "statuses": {
+        "none": 2,
+        "advisor": 1,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_02",
+      "target": "CSU San Bernardino",
+      "courses": 8,
+      "seconds": 3.4,
+      "cost_usd": 0.0079,
+      "llm_calls": 1,
+      "cache_hits": 8,
+      "statuses": {
+        "match": 1,
+        "advisor": 3,
+        "none": 4
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_03",
+      "target": "UC Riverside",
+      "courses": 7,
+      "seconds": 3.3,
+      "cost_usd": 0.00721,
+      "llm_calls": 1,
+      "cache_hits": 3,
+      "statuses": {
+        "none": 5,
+        "match": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_04",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 3.3,
+      "cost_usd": 0.00735,
+      "llm_calls": 1,
+      "cache_hits": 4,
+      "statuses": {
+        "none": 5,
+        "match": 2
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_05",
+      "target": "UC Riverside",
+      "courses": 7,
+      "seconds": 3.3,
+      "cost_usd": 0.00747,
+      "llm_calls": 1,
+      "cache_hits": 2,
+      "statuses": {
+        "none": 5,
+        "match": 2
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_06",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 4.0,
+      "cost_usd": 0.00708,
+      "llm_calls": 1,
+      "cache_hits": 6,
+      "statuses": {
+        "match": 2,
+        "none": 2,
+        "advisor": 3
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_07",
+      "target": "UC Riverside",
+      "courses": 4,
+      "seconds": 3.0,
+      "cost_usd": 0.00548,
+      "llm_calls": 1,
+      "cache_hits": 4,
+      "statuses": {
+        "match": 2,
+        "none": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_08",
+      "target": "CSU San Bernardino",
+      "courses": 8,
+      "seconds": 4.2,
+      "cost_usd": 0.00809,
+      "llm_calls": 1,
+      "cache_hits": 5,
+      "statuses": {
+        "advisor": 1,
+        "match": 3,
+        "none": 4
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_09",
+      "target": "UC Riverside",
+      "courses": 5,
+      "seconds": 2.6,
+      "cost_usd": 0.00623,
+      "llm_calls": 1,
+      "cache_hits": 2,
+      "statuses": {
+        "none": 4,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 5,
+        "extracted": 5,
+        "matched": 5,
+        "units_ok": 5,
+        "grade_ok": 5,
+        "term_ok": 5,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_10",
+      "target": "CSU San Bernardino",
+      "courses": 9,
+      "seconds": 4.5,
+      "cost_usd": 0.00858,
+      "llm_calls": 1,
+      "cache_hits": 7,
+      "statuses": {
+        "match": 3,
+        "none": 3,
+        "advisor": 3
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 9,
+        "extracted": 9,
+        "matched": 9,
+        "units_ok": 9,
+        "grade_ok": 9,
+        "term_ok": 9,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_11",
+      "target": "UC Riverside",
+      "courses": 6,
+      "seconds": 3.4,
+      "cost_usd": 0.00675,
+      "llm_calls": 1,
+      "cache_hits": 2,
+      "statuses": {
+        "none": 4,
+        "match": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 6,
+        "extracted": 6,
+        "matched": 6,
+        "units_ok": 6,
+        "grade_ok": 6,
+        "term_ok": 6,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_12",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 3.1,
+      "cost_usd": 0.0072,
+      "llm_calls": 1,
+      "cache_hits": 6,
+      "statuses": {
+        "match": 5,
+        "none": 1,
+        "advisor": 1
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_13",
+      "target": "UC Riverside",
+      "courses": 8,
+      "seconds": 3.4,
+      "cost_usd": 0.00774,
+      "llm_calls": 1,
+      "cache_hits": 3,
+      "statuses": {
+        "advisor": 1,
+        "none": 6,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_14",
+      "target": "CSU San Bernardino",
+      "courses": 8,
+      "seconds": 3.5,
+      "cost_usd": 0.00777,
+      "llm_calls": 1,
+      "cache_hits": 6,
+      "statuses": {
+        "none": 6,
+        "advisor": 1,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_15",
+      "target": "UC Riverside",
+      "courses": 4,
+      "seconds": 3.0,
+      "cost_usd": 0.00572,
+      "llm_calls": 1,
+      "cache_hits": 2,
+      "statuses": {
+        "none": 3,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_16",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 3.4,
+      "cost_usd": 0.00712,
+      "llm_calls": 1,
+      "cache_hits": 5,
+      "statuses": {
+        "none": 2,
+        "match": 2,
+        "advisor": 3
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_17",
+      "target": "UC Riverside",
+      "courses": 8,
+      "seconds": 3.8,
+      "cost_usd": 0.00782,
+      "llm_calls": 1,
+      "cache_hits": 6,
+      "statuses": {
+        "advisor": 4,
+        "none": 2,
+        "match": 2
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8,
+        "units_ok": 8,
+        "grade_ok": 8,
+        "term_ok": 8,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_18",
+      "target": "CSU San Bernardino",
+      "courses": 7,
+      "seconds": 3.3,
+      "cost_usd": 0.00735,
+      "llm_calls": 1,
+      "cache_hits": 3,
+      "statuses": {
+        "none": 6,
+        "match": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7,
+        "units_ok": 7,
+        "grade_ok": 7,
+        "term_ok": 7,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_19",
+      "target": "UC Riverside",
+      "courses": 5,
+      "seconds": 3.3,
+      "cost_usd": 0.00625,
+      "llm_calls": 1,
+      "cache_hits": 2,
+      "statuses": {
+        "none": 3,
+        "advisor": 2
+      },
+      "outside_catalog_to_advisor": 1,
+      "extraction": {
+        "expected": 5,
+        "extracted": 5,
+        "matched": 5,
+        "units_ok": 5,
+        "grade_ok": 5,
+        "term_ok": 5,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    {
+      "name": "bench_20",
+      "target": "CSU San Bernardino",
+      "courses": 4,
+      "seconds": 2.6,
+      "cost_usd": 0.00553,
+      "llm_calls": 1,
+      "cache_hits": 3,
+      "statuses": {
+        "match": 3,
+        "none": 1
+      },
+      "outside_catalog_to_advisor": 0,
+      "extraction": {
+        "expected": 4,
+        "extracted": 4,
+        "matched": 4,
+        "units_ok": 4,
+        "grade_ok": 4,
+        "term_ok": 4,
+        "school_ok": true,
+        "missing": [],
+        "extra": [],
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    }
+  ]
+}
