@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local, rebuilt or per-user data
+data/index/
+data/usage.sqlite
+data/judge_cache.sqlite
+data/reports/
+
+# Copy of a fictional test-fixture school; tests create their own
+data/catalogs/demo_valley_college.json
+
+# Local tool configuration
+.claude/
