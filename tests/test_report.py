@@ -278,3 +278,52 @@ def test_merge_adds_only_new_courses_and_keeps_existing_records():
     merged, added = catalog_ingest.merge(old, new)
     assert added == 1 and [c.code for c in merged] == ["CSC-5", "CSC-7", "MATH-C2210"]
     assert merged[0] is old[0] and merged[0].units == 4                     # existing record untouched
+
+
+# --- baseline vs judge statistics ----------------------------------------------------
+def test_mcnemar_exact_matches_known_values():
+    assert evaluate.mcnemar_exact(0, 0) == 1.0
+    assert evaluate.mcnemar_exact(0, 6) == pytest.approx(2 / 64)            # 2 * 0.5^6
+    assert evaluate.mcnemar_exact(5, 5) == 1.0
+    assert evaluate.mcnemar_exact(1, 9) == pytest.approx(0.021484375)       # 2 * (1 + 10) / 1024
+
+
+def test_wilson_interval_contains_the_estimate_and_stays_in_bounds():
+    low, high = evaluate.wilson(7, 10)
+    assert 0 <= low < 0.7 < high <= 1
+    assert evaluate.wilson(0, 10)[0] == 0.0 and evaluate.wilson(10, 10)[1] == 1.0
+
+
+def test_bootstrap_interval_is_reproducible_and_brackets_the_difference():
+    a, b = [1, 0, 0, 1, 0, 0, 1, 0], [1, 1, 1, 1, 0, 1, 1, 0]
+    first, second = evaluate.bootstrap_diff(a, b), evaluate.bootstrap_diff(a, b)
+    assert first == second and first[0] <= 3 / 8 <= first[1]
+
+
+def _pr(code, hit, status="match"):
+    return evaluate.PairResult(code, "X", "X" if hit else "Y", [], 0.9, hit, hit, True, status=status)
+
+
+def test_compare_pairs_courses_and_counts_discordant_ones():
+    base = evaluate.EvalReport(pairs=[_pr("A", True), _pr("B", False), _pr("C", False), _pr("D", True)])
+    judge = evaluate.EvalReport(method="judge", pairs=[_pr("A", True), _pr("B", True), _pr("C", False, "advisor"),
+                                                       _pr("D", False)])
+    c = evaluate.compare(base, judge)
+    assert (c.n, c.baseline_correct, c.judge_correct, c.only_baseline, c.only_judge) == (4, 2, 2, 1, 1)
+    assert c.baseline_cw == 2 and c.judge_cw == 1                           # C went to an advisor
+    assert c.p_value == 1.0 and c.diff == 0.0
+
+
+def test_pool_keeps_courses_from_different_school_pairs_apart():
+    r1 = evaluate.EvalReport(pairs=[_pr("CSC-5", True)])
+    r2 = evaluate.EvalReport(pairs=[_pr("CSC-5", False)])
+    pooled = evaluate.pool([r1, r2])
+    assert len(pooled.pairs) == 2 and len({p.source_code for p in pooled.pairs}) == 2
+
+
+def test_assign_splits_is_exactly_30_percent_and_stable():
+    codes = [f"CSC-{i}" for i in range(37)]
+    halves = evaluate.assign_splits(codes)
+    assert sum(v == "tune" for v in halves.values()) == round(0.3 * 37)
+    assert evaluate.assign_splits(reversed(codes)) == halves                 # order does not matter
+    assert evaluate.assign_splits(["CSC-5", "csc 5"]) == {"CSC5": "report"}  # same course, one key

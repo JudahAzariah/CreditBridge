@@ -128,12 +128,25 @@ def split_of(source_code: str, target_code: str = "") -> str:
     return "tune" if (h % 100) < TUNE_SHARE * 100 else "report"
 
 
+def assign_splits(source_codes) -> dict[str, str]:
+    """Exactly TUNE_SHARE of the distinct source courses go to "tune", the rest to "report".
+
+    Courses are ordered by the same stable hash split_of uses, and the first 30% are the tune
+    set, so the split has the declared size even for a small file. Adding courses to a file can
+    move a few courses between the halves.
+    """
+    keys = sorted({sorted(code_keys(c))[0] for c in source_codes},
+                  key=lambda k: hashlib.sha256(k.encode()).hexdigest())
+    n_tune = round(TUNE_SHARE * len(keys))
+    return {k: ("tune" if i < n_tune else "report") for i, k in enumerate(keys)}
+
+
 def load_ground_truth(path: Path, *, include_unverified: bool = False,
                       split: str = "all") -> tuple[list[dict], int]:
     """Rows to score and the number skipped as unverified. `split` is all / tune / report."""
     if split not in {"all", "tune", "report"}:
         raise ValueError(f"unknown split '{split}'")
-    rows, skipped = [], 0
+    kept, skipped = [], 0
     with open(path, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(line for line in f if not line.startswith("#")):
             if not (r.get("source_code") or "").strip() or not (r.get("target_code") or "").strip():
@@ -141,9 +154,12 @@ def load_ground_truth(path: Path, *, include_unverified: bool = False,
             r["_verified"] = (r.get("verified") or "").strip().lower() in {"yes", "y", "true", "1"}
             if not r["_verified"] and not include_unverified:
                 skipped += 1
-            elif split == "all" or split_of(r["source_code"]) == split:
-                rows.append(r)
-    return rows, skipped
+            else:
+                kept.append(r)
+    if split == "all":
+        return kept, skipped
+    halves = assign_splits(r["source_code"] for r in kept)
+    return [r for r in kept if halves[sorted(code_keys(r["source_code"]))[0]] == split], skipped
 
 
 def _same(a: str, b: str) -> bool:
@@ -345,3 +361,96 @@ def run_blocks(ground_truth: Path, *, source_school: str, target_school: str,
                          (not r.options or judge._quoted(r.target_evidence, target.description)),
                 reasoning=r.reasoning))
     return report
+
+
+# ---------------------------------------------------------------------------
+# Baseline vs. judge: paired significance test and confidence intervals
+# ---------------------------------------------------------------------------
+@dataclass
+class Comparison:
+    """Baseline and judge scored on the same courses."""
+    n: int
+    baseline_correct: int
+    judge_correct: int
+    only_baseline: int            # baseline right, judge wrong
+    only_judge: int               # judge right, baseline wrong
+    p_value: float                # exact McNemar test, two-sided
+    diff: float                   # judge accuracy - baseline accuracy
+    diff_low: float               # bootstrap 95% interval for diff
+    diff_high: float
+    baseline_cw: int              # confidently wrong (the baseline never abstains)
+    judge_cw: int
+    cw_p_value: float             # exact McNemar on "confidently wrong"
+
+    @property
+    def baseline_accuracy(self) -> float:
+        return self.baseline_correct / self.n if self.n else 0.0
+
+    @property
+    def judge_accuracy(self) -> float:
+        return self.judge_correct / self.n if self.n else 0.0
+
+
+def mcnemar_exact(b: int, c: int) -> float:
+    """Two-sided exact McNemar p-value from the two discordant counts."""
+    from math import comb
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Wilson score 95% interval for a proportion k/n."""
+    if n == 0:
+        return 0.0, 0.0
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def bootstrap_diff(a: list[int], b: list[int], resamples: int = 10_000, seed: int = 0) -> tuple[float, float]:
+    """Paired bootstrap 95% interval for mean(b) - mean(a), resampling courses."""
+    import random
+    n = len(a)
+    if n == 0:
+        return 0.0, 0.0
+    rng = random.Random(seed)
+    diffs = []
+    for _ in range(resamples):
+        idx = [rng.randrange(n) for _ in range(n)]
+        diffs.append(sum(b[i] - a[i] for i in idx) / n)
+    diffs.sort()
+    return diffs[int(0.025 * resamples)], diffs[int(0.975 * resamples) - 1]
+
+
+def compare(baseline: EvalReport, judge_rep: EvalReport) -> Comparison:
+    """Pair the two reports course by course (courses missing from either are dropped)."""
+    jb = {p.source_code: p for p in judge_rep.pairs}
+    paired = [(p, jb[p.source_code]) for p in baseline.pairs if p.source_code in jb]
+    a = [int(b.hit_top1) for b, _ in paired]
+    c = [int(j.hit_top1) for _, j in paired]
+    cw_b = [int(not b.hit_top1) for b, _ in paired]
+    cw_j = [int(not j.hit_top1 and j.status != "advisor") for _, j in paired]
+    low, high = bootstrap_diff(a, c)
+    n = len(paired)
+    return Comparison(
+        n=n, baseline_correct=sum(a), judge_correct=sum(c),
+        only_baseline=sum(x and not y for x, y in zip(a, c)), only_judge=sum(y and not x for x, y in zip(a, c)),
+        p_value=mcnemar_exact(sum(x and not y for x, y in zip(a, c)), sum(y and not x for x, y in zip(a, c))),
+        diff=(sum(c) - sum(a)) / n if n else 0.0, diff_low=low, diff_high=high,
+        baseline_cw=sum(cw_b), judge_cw=sum(cw_j),
+        cw_p_value=mcnemar_exact(sum(x and not y for x, y in zip(cw_b, cw_j)),
+                                 sum(y and not x for x, y in zip(cw_b, cw_j))))
+
+
+def pool(reports: list[EvalReport]) -> EvalReport:
+    """One report holding the pairs of several reports (e.g. two school pairs), courses kept distinct."""
+    out = EvalReport(method=reports[0].method if reports else "baseline")
+    for i, r in enumerate(reports):
+        for p in r.pairs:
+            out.pairs.append(PairResult(**{**p.__dict__, "source_code": f"{i}:{p.source_code}"}))
+        out.cost_usd += r.cost_usd
+    return out

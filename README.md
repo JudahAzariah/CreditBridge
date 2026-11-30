@@ -5,8 +5,9 @@ and public course catalogs, and says "ask an advisor" instead of guessing when i
 Every prediction quotes both catalogs as evidence, and every course code and quote is checked
 in code.
 
-Current data: **Riverside City College (53 courses) → UC Riverside (142 CS and MATH courses)**,
-scored against **40 official ASSIST.org articulation rows**.
+Current data: **Riverside City College (56 courses) → UC Riverside (142 CS and MATH courses) and
+CSU San Bernardino (43 lower-division CSE and MATH courses)**, scored against **86 official
+ASSIST.org articulation rows** (74 RCC courses).
 
 ```
 OFFLINE  raw catalog text ──LLM──▶ course records ──verbatim check──▶ data/catalogs/*.json ──embed──▶ ChromaDB
@@ -40,7 +41,7 @@ Open `.env` and paste your Claude API key after `ANTHROPIC_API_KEY=`. Then check
 (no API key or internet needed; tests use a mock LLM and fictional schools):
 
 ```bash
-pytest -q          # expect: 82 passed
+pytest -q          # expect: 88 passed
 ```
 
 ## 2. Data
@@ -54,16 +55,21 @@ the bge-small embedding model, about 70 MB).
 | `data/raw/ucr_cs_math.txt` | UCR CS and MATH course descriptions numbered below 200, from the UCR General Catalog 2026-2027 PDF |
 | `data/raw/rcc_cis_mat.txt` | RCC's 18 CSC courses, from the 2025-2026 catalog |
 | `data/raw/rcc_math_2026.txt` | RCC's 33 MATH courses plus CIS-1A and CIS-30A, from RCC's 2026-2027 course descriptions page (https://rcc.edu/academics/courses/) |
+| `data/raw/rcc_stat_2026.txt` | RCC's 3 STAT courses, from the same page |
+| `data/raw/csusb_cse_math.txt` | CSUSB's lower-division (1000-2999) CSE and MATH courses, from https://catalog.csusb.edu (current catalog, copied 2026-11-29) |
 | `data/catalogs/*.json` | Extracted course records (one file per school) |
-| `data/ground_truth/rcc_to_ucr.csv` | 40 ASSIST rows with provenance; see `data/ground_truth/README.md` |
+| `data/ground_truth/rcc_to_ucr.csv` | 40 ASSIST rows (RCC → UCR) with provenance; see `data/ground_truth/README.md` |
+| `data/ground_truth/rcc_to_csusb.csv` | 46 ASSIST rows (RCC → CSUSB) with provenance |
 | `data/transcripts/synthetic_01.pdf` | A synthetic transcript (no real student data) |
 
-To rebuild the catalogs (about $0.65 of LLM calls in total):
+To rebuild the catalogs (about $0.80 of LLM calls in total):
 
 ```bash
 python scripts/ingest_catalog.py data/raw/ucr_cs_math.txt --school "UC Riverside" --type uc --year 2026-2027 --subjects CS MATH
 python scripts/ingest_catalog.py data/raw/rcc_cis_mat.txt --school "Riverside City College" --type community_college --year 2025-2026
 python scripts/ingest_catalog.py data/raw/rcc_math_2026.txt --school "Riverside City College" --type community_college --year 2026-2027 --merge
+python scripts/ingest_catalog.py data/raw/rcc_stat_2026.txt --school "Riverside City College" --type community_college --year 2026-2027 --merge
+python scripts/ingest_catalog.py data/raw/csusb_cse_math.txt --school "CSU San Bernardino" --type csu --year "current (2026-11-29)" --subjects CSE MATH
 ```
 
 `--merge` adds only courses that are not already saved, so existing records, and the cached
@@ -145,49 +151,67 @@ courses by content (CSC-17A → CS 010B) where ASSIST maps them one step lower (
 and it misses the CSC-17C + CSC-18A combination. In `decide` mode this raised confidently wrong
 from 11% to 39% on the 18 CSC courses, so sequence courses stay in Advisor Review by default.
 
-## 5. Evaluation
+## 5. Evaluation: does the LLM judge beat the baseline?
 
 ```bash
-python scripts/run_eval.py data/ground_truth/rcc_to_ucr.csv --source "Riverside City College" --target "UC Riverside" --method both
+python scripts/compare_matchers.py --split report   # tune on 30%, report on the held-out 70%
+python scripts/compare_matchers.py                  # every verified course
 ```
 
-Options: `--split tune|report` (stable 30/70 split by course), `--sequence-mode off|advise|decide`,
-`--include-unverified`. "Confidently wrong" counts wrong answers that were **not** sent to an
-advisor; the target is under 10%.
+Both matchers are scored on the same courses. Each accuracy has a Wilson 95% interval; the
+difference has a paired bootstrap 95% interval; an exact McNemar test checks the courses where
+only one matcher is right. "Confidently wrong" counts wrong answers that were **not** sent to an
+advisor (the target is under 10%). With `--split report`, the baseline's "no equivalent" similarity
+threshold and the judge's advisor threshold are chosen on the 30% tune split first (best baseline
+accuracy; lowest advisor threshold with at most 10% confidently wrong) and then applied, unchanged,
+to the held-out 70%.
 
-**Results on 2026-11-29** (30 verified RCC courses scored one by one; 7 combination rows scored
-as blocks; sequence mode `advise`):
+**Held-out 70% (52 courses, 2026-11-29).** Tuned on the other 30%: baseline threshold 0.75,
+advisor threshold 0.65.
 
-| | Baseline (embeddings) | LLM judge |
+| | Baseline | LLM judge |
 |---|---|---|
-| Top-1 accuracy (20 courses with an equivalent) | 50% | 65% |
-| Top-3 accuracy | 75% | 90% |
-| "No equivalent" detected (10 courses) | 70% | 80% |
-| Overall accuracy | 57% | 70% |
-| Confidently wrong | 43% | 3% (1 course) |
-| Sent to Advisor Review | 0% | 37% (11 courses) |
-| Accuracy on courses answered without an advisor | 57% | 95% |
+| Accuracy | 44% [32%, 58%] | 73% [60%, 83%] |
+| Top-1, courses with an equivalent | 42% | 71% |
+| Top-3, courses with an equivalent | 81% | 87% |
+| "No equivalent" detected | 48% | 76% |
+| Confidently wrong | 56% [42%, 68%] | 2% [0%, 10%] |
+| Sent to Advisor Review | 0% | 40% |
 
-Block-level (combination rows, 89 checks over 14 blocks): 76% accurate, 10% confidently wrong,
-22% sent to an advisor; Mathematics 81% / 6% / 21%, Computer Science 69% / 17% / 25%. The judge
-reproduces 2 of the 4 required AND combinations exactly (MATH-11 + MATH-36 and MATH-9 + MATH-36 →
-MATH 005A), not CSC-17C + CSC-18A → CS 010C or MATH-C2210 + MATH-C2220 → MATH 009B.
+Judge − baseline accuracy: **+29 points, 95% CI [+15, +42]**; 16 courses only the judge got right,
+1 only the baseline (exact McNemar p = 0.0003). Confidently wrong: 29 → 1 (p < 0.0001).
 
-The evaluation set is small: one course is about 3 percentage points.
+By school pair on the held-out split: RCC → UCR (21 courses) +14 points [0, +29], p = 0.25, not
+significant on its own; RCC → CSUSB (31 courses) +39 points [+19, +58], p = 0.002.
+
+**All 74 verified courses** (advisor threshold 0.6, no baseline threshold): judge 74% vs baseline
+41%, +34 points [+22, +46], p < 0.0001; confidently wrong 8% vs 59%; 27% sent to an advisor.
+
+How independent these numbers are: the advisor and sequence rules were designed while looking at
+RCC → UCR results, so UCR is not a clean held-out test. RCC → CSUSB was added after all design
+decisions and is the cleaner test.
+
+`run_eval.py` scores one school pair in more detail (per-course table, block-level scoring of
+combination rows, `--sequence-mode off|advise|decide`). Block-level on RCC → UCR (89 checks): 76%
+accurate, 10% confidently wrong, 22% sent to an advisor. The judge reproduces 2 of the 4 required
+AND combinations exactly (MATH-11 + MATH-36 and MATH-9 + MATH-36 → MATH 005A).
 
 ## Known limitations
 
-- **CSC-8 → CS 009A** is the one confidently wrong course. RCC's CSC-8 and CIS-30A are both
-  introductory Python courses; ASSIST articulates only CIS-30A to UCR CS 9A. The judge gives both the
-  same answer with near-identical reasoning (confidence 0.60 and 0.70), because the catalog text does
-  not separate them. In the ground truth, `NONE` means "not on the agreement", which is not the
-  same as "different content". The verdict has been left unchanged.
-- **Sequence courses** (CSC-17A/B/C, CSC-18A/B/C) go to Advisor Review, and MATH-1C does too
-  although its answer is right.
+- **Articulation gaps.** In the ground truth, `NONE` means "not on the agreement", which is not
+  the same as "different content". CSC-8 → UCR CS 009A and CIS-30A → CSUSB CSE 1100 are content
+  matches that the agreements simply do not list; catalog text cannot predict that.
+- **Sequence policy.** Agreements map RCC's C++/Java sequence one step lower than the content
+  suggests (UCR: CSC-17A → CS 010A; CSUSB: only CSC-17A → CSE 2020). At UCR these courses go to
+  Advisor Review. At CSUSB the sequence rule does not fire, because CSUSB numbers its sequences
+  (CSE 2010/2020) instead of lettering them, so CSC-17C and CSC-18C → CSE 2020 are confidently wrong.
 - **Retrieval misses** (correct course outside the top 5): CSC-18A and CSC-18B → CS 010B,
-  MATH-9 → MATH 006A, MATH-C2220 → MATH 009C.
-- The advisor rate (37%) is the main cost of keeping confident errors low.
-- RCC's CSC courses come from the 2025-2026 catalog; its MATH courses and the agreements are 2026-2027.
+  MATH-9 → MATH 006A, MATH-C2220 → MATH 009C (UCR); MATH-25E → MATH 1104 (CSUSB).
+- **Advisor rate.** 27-40% of courses go to an advisor. That is the cost of keeping confident errors low.
+- **Sample size.** 74 courses from one community college; on the held-out split one course is about
+  2 percentage points. The proposal's target was 150 labeled pairs; there are 86 rows.
+- RCC's CSC courses come from the 2025-2026 catalog; its MATH and STAT courses and the agreements
+  are 2026-2027. CSUSB's catalog pages do not print a year.
 - `--subjects` matches the letters before the course number, so codes such as `MATH-C2210` read
   as subject `MATHC`; leave `--subjects` off for RCC Mathematics.
 
@@ -213,8 +237,9 @@ creditbridge/
   mock.py             regex stand-ins for the LLM, used only by tests
 app.py                Streamlit app: student pages + pipeline lab
 api.py                FastAPI endpoints
-scripts/              ingest_catalog, import_transferability, run_eval, make_synthetic_transcript
-tests/                82 tests (mock LLM + fake Claude client), fictional fixture schools
+scripts/              ingest_catalog, import_transferability, run_eval, compare_matchers,
+                      make_synthetic_transcript
+tests/                88 tests (mock LLM + fake Claude client), fictional fixture schools
 data/raw/             catalog source text        data/catalogs/   extracted course records
 data/ground_truth/    ASSIST rows + provenance   data/transcripts/ synthetic transcripts
 ```
