@@ -21,3 +21,6 @@ data/catalogs/demo_valley_college.json
 
 # Benchmark verdict cache (rebuilt by scripts/benchmark.py)
 data/benchmarks/*.sqlite
+
+# Presentation decks stay local
+docs/*.pptx
