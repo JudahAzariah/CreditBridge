@@ -53,7 +53,9 @@ h1, h2, h3 {letter-spacing: -0.4px;}
 .cb-hero p {color:#C9E3E0; font-size:1.05rem; margin:0; max-width:640px;}
 .cb-card {border:1px solid #D9E6E4; border-radius:14px; padding:16px 18px; background:#FFFFFF; height:100%;}
 .cb-card .n {font-size:1.9rem; font-weight:750; line-height:1.1; color:#0F2A36;}
-.cb-card .l {font-size:0.82rem; color:#5B7280; text-transform:uppercase; letter-spacing:1px; font-weight:650;}
+.cb-card .l {font-size:0.78rem; color:#5B7280; text-transform:uppercase; letter-spacing:0.6px; font-weight:650;
+             overflow-wrap:normal; word-break:normal; hyphens:none;}
+.cb-grid {display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin:4px 0 8px 0;}
 .cb-card .s {font-size:0.88rem; color:#5B7280; margin-top:4px;}
 .cb-pill {display:inline-block; padding:3px 11px; border-radius:999px; font-size:0.8rem; font-weight:700;
           white-space:nowrap;}
@@ -99,6 +101,21 @@ def money(x: float) -> str:
 def pill(status: str) -> str:
     label, icon, fg, bg = STATUS[status]
     return f'<span class="cb-pill" style="color:{fg};background:{bg}">{icon}&nbsp; {label}</span>'
+
+
+def cards(*items: str) -> str:
+    """Stat cards in a grid that drops to fewer columns on narrow screens."""
+    return f'<div class="cb-grid">{"".join(items)}</div>'
+
+
+def default_source(schools: list[str]) -> str:
+    """The community college with the fullest catalog (never a small test or demo catalog by accident)."""
+    colleges = [s for s in schools if catalog_ingest.school_type(s) == "community_college"] or schools
+    return max(colleges, key=lambda s: len(catalog_ingest.load(s)))
+
+
+def catalog_years(courses) -> str:
+    return ", ".join(sorted({c.catalog_year for c in courses if c.catalog_year}))
 
 
 def card(label: str, number, sub: str = "", colour: str | None = None) -> str:
@@ -178,31 +195,27 @@ quotes from both schools' catalogs. When CreditBridge is not sure, it says so an
 
     schools = catalog_ingest.list_schools()
     saved = report.list_saved()
-    c1, c2 = st.columns([1, 3], vertical_alignment="center")
-    if c1.button("Start evaluation", type="primary", use_container_width=True, icon=":material/play_arrow:"):
+    if st.button("Start evaluation", type="primary", icon=":material/play_arrow:"):
         st.session_state.pop("wiz", None)
         st.switch_page(PAGE_EVALUATE)
     if len(schools) < 2:
-        c2.warning("Fewer than two school catalogs are loaded. Add catalogs under Pipeline lab → Catalogs first.")
+        st.warning("Fewer than two school catalogs are loaded. Add catalogs under Pipeline lab → Catalogs first.")
     else:
-        c2.markdown(f'<span class="cb-note">{len(schools)} school catalogs ready: {esc(", ".join(schools))}</span>',
+        st.markdown(f'<span class="cb-note">{len(schools)} school catalogs ready: {esc(", ".join(schools))}</span>',
                     unsafe_allow_html=True)
 
     st.write("")
     latest = saved[0] if saved else None
-    cols = st.columns(4)
-    cols[0].markdown(card("Evaluations", len(saved), "saved transfer reports"), unsafe_allow_html=True)
-    cols[1].markdown(card("Courses analyzed", sum(len(r.rows) for r in saved), "across all reports"),
-                     unsafe_allow_html=True)
+    first = [card("Reports", len(saved), "saved transfer reports"),
+             card("Courses", sum(len(r.rows) for r in saved), "analyzed across all reports")]
     if latest:
-        cols[2].markdown(card("Likely to transfer", f"{latest.units('match'):g} units",
-                              f"of {latest.total_units:g} in your latest report", STATUS["match"][2]),
-                         unsafe_allow_html=True)
-        cols[3].markdown(card("Need an advisor", latest.count("advisor"),
-                              "courses in your latest report", STATUS["advisor"][2]), unsafe_allow_html=True)
+        rest = [card("Likely to transfer", f"{latest.units('match'):g} units",
+                     f"of {latest.total_units:g} in your latest report", STATUS["match"][2]),
+                card("Need an advisor", latest.count("advisor"), "courses in your latest report", STATUS["advisor"][2])]
     else:
-        cols[2].markdown(card("Likely to transfer", "—", "run an evaluation to see"), unsafe_allow_html=True)
-        cols[3].markdown(card("Need an advisor", "—", "run an evaluation to see"), unsafe_allow_html=True)
+        rest = [card("Likely to transfer", "—", "run an evaluation to see"),
+                card("Need an advisor", "—", "run an evaluation to see")]
+    st.markdown(cards(*first, *rest), unsafe_allow_html=True)
 
     st.write("")
     st.subheader("Your transfer reports")
@@ -218,11 +231,11 @@ quotes from both schools' catalogs. When CreditBridge is not sure, it says so an
             b.markdown(" ".join(f'<span class="cb-pill" style="color:{STATUS[s][2]};background:{STATUS[s][3]}">'
                                 f'{rep.count(s)} {STATUS[s][0]}</span>' for s in STATUS_ORDER if rep.count(s)),
                        unsafe_allow_html=True)
-            if c.button("Open", key=f"open_{rep.id}", use_container_width=True):
+            if c.button("Open", key=f"open_{rep.id}", width="stretch"):
                 st.session_state["report_id"] = rep.id
                 st.switch_page(PAGE_RESULTS)
             d.download_button("Download", report.to_markdown(rep), file_name=f"creditbridge_{rep.id}.md",
-                              mime="text/markdown", key=f"dl_{rep.id}", use_container_width=True,
+                              mime="text/markdown", key=f"dl_{rep.id}", width="stretch",
                               icon=":material/download:")
     if len(saved) > 8:
         st.caption(f"Showing the 8 most recent of {len(saved)} reports. Open Results to see any of them.")
@@ -266,16 +279,15 @@ def page_evaluate():
     if wiz["step"] == 1:
         st.subheader("Where are you transferring from and to?")
         c1, c2 = st.columns(2)
-        colleges = [s for s in schools if catalog_ingest.school_type(s) == "community_college"] or schools
-        biggest = max(colleges, key=lambda s: len(catalog_ingest.load(s)))   # default to the fullest catalog
         src = c1.selectbox("Your current school (source)", schools,
-                           index=schools.index(wiz["source"] if wiz.get("source") in schools else biggest))
+                           index=schools.index(wiz["source"] if wiz.get("source") in schools
+                                               else default_source(schools)))
         targets = target_choices(schools, src)
         tgt = c2.selectbox("School you want to transfer to (target)", targets,
                            index=targets.index(wiz["target"]) if wiz.get("target") in targets else 0)
         for col, school in ((c1, src), (c2, tgt)):
             courses = catalog_ingest.load(school)
-            year = next((c.catalog_year for c in courses if c.catalog_year), None)
+            year = catalog_years(courses)
             col.markdown(f'<span class="cb-note">{len(courses)} courses in the catalog'
                          f'{" · " + esc(year) if year else ""} · '
                          f'{esc(SCHOOL_TYPES.get(courses[0].school_type, ""))}</span>', unsafe_allow_html=True)
@@ -333,16 +345,17 @@ def page_evaluate():
             st.warning(f'The transcript says "{tr.school}" but you chose {wiz["source"]} as your school. '
                        "Go back if that is not right.")
         catalog = catalog_ingest.load(wiz["source"])
-        df = pd.DataFrame([{"Include": True, "Code": c.code, "Title": c.title, "Units": c.units, "Grade": c.grade,
-                            "Term": c.term,
-                            "In catalog": "Yes" if catalog_ingest.find(catalog, c.code) else "No",
-                            "Transfers to": transfer_label(catalog_ingest.find(catalog, c.code))}
+        df = pd.DataFrame([{"Include": True, "Code": c.code, "Title": c.title,
+                            "Transfers to": transfer_label(catalog_ingest.find(catalog, c.code)),
+                            "Units": c.units, "Grade": c.grade, "Term": c.term,
+                            "In catalog": "Yes" if catalog_ingest.find(catalog, c.code) else "No"}
                            for c in tr.courses])
         st.caption("Fix anything that was read wrong, or untick a course to leave it out. "
                    "Courses not in the source catalog have no description to compare and go to Advisor Review.")
         edited = st.data_editor(
-            df, hide_index=True, use_container_width=True, key="wiz_editor",
+            df, hide_index=True, width="stretch", key="wiz_editor",
             column_config={"Include": st.column_config.CheckboxColumn(width="small"),
+                           "Title": st.column_config.TextColumn(width="medium"),
                            "Units": st.column_config.NumberColumn(min_value=0, max_value=20, step=0.5, width="small"),
                            "Grade": st.column_config.TextColumn(width="small"),
                            "In catalog": st.column_config.TextColumn(disabled=True, width="small"),
@@ -439,8 +452,9 @@ def course_detail(rep: report.TransferReport, r: report.ReportRow) -> None:
                         unsafe_allow_html=True)
         else:
             st.markdown(f"**No equivalent at {esc(rep.target_school)}**", unsafe_allow_html=True)
-            st.markdown('<div class="cb-desc"><span class="cb-note">None of the shortlisted courses covers '
-                        'substantially the same content at the same level.</span></div>', unsafe_allow_html=True)
+            why = ("None of the shortlisted courses covers substantially the same content at the same level."
+                   if r.considered else "No course was compared, for the reason given above.")
+            st.markdown(f'<div class="cb-desc"><span class="cb-note">{why}</span></div>', unsafe_allow_html=True)
     if r.considered:
         st.markdown("**Courses compared**")
         st.caption(" · ".join(r.considered))
@@ -470,10 +484,8 @@ def page_results():
     st.markdown(f'<span class="cb-note">{esc(rep.student_name or "Student")} · {when(rep.created)} · '
                 f'{len(rep.rows)} courses · {rep.total_units:g} units</span>', unsafe_allow_html=True)
 
-    cols = st.columns(4)
-    for col, s in zip(cols, STATUS_ORDER):
-        col.markdown(card(STATUS[s][0], rep.count(s), f"{rep.units(s):g} units", STATUS[s][2]),
-                     unsafe_allow_html=True)
+    st.markdown(cards(*(card(STATUS[s][0], rep.count(s), f"{rep.units(s):g} units", STATUS[s][2])
+                        for s in STATUS_ORDER)), unsafe_allow_html=True)
     st.markdown(units_bar(rep), unsafe_allow_html=True)
     st.markdown(f'<span class="cb-note"><b>{rep.units("match"):g} of {rep.total_units:g} units</b> are likely to '
                 f'transfer as an equivalent course.</span>', unsafe_allow_html=True)
@@ -499,8 +511,7 @@ def page_results():
                 target = (f'<span class="arrow">→</span><span class="code" style="min-width:0">'
                           f'{esc(r.target_code)}</span><span class="title">{esc(r.target_title)}</span>')
             elif r.status == "advisor":
-                target = ('<span class="arrow">→</span><span class="muted">'
-                          + esc(r.advisor_reason or "Needs a human decision") + "</span>")
+                target = '<span class="muted">' + esc(r.advisor_reason or "Needs a human decision") + "</span>"
             else:
                 target = '<span class="arrow">→</span><span class="muted">No equivalent found</span>'
             units = f"{r.units:g} units" if r.units is not None else "units unknown"
@@ -511,16 +522,16 @@ def page_results():
                 f'<div class="cb-note" style="margin-top:6px">{units}'
                 f'{" · grade " + esc(r.grade) if r.grade else ""}{" · " + esc(r.term) if r.term else ""}{conf}</div>',
                 unsafe_allow_html=True)
-            if side.button("Details", key=f"detail_{rep.id}_{i}", use_container_width=True):
+            if side.button("Details", key=f"detail_{rep.id}_{i}", width="stretch"):
                 course_detail(rep, r)
 
     st.write("")
     d1, d2, d3, _ = st.columns([1.6, 1.4, 1.5, 3])
     d1.download_button("Download report", report.to_markdown(rep), file_name=f"creditbridge_{rep.id}.md",
-                       mime="text/markdown", type="primary", icon=":material/download:", use_container_width=True)
+                       mime="text/markdown", type="primary", icon=":material/download:", width="stretch")
     d2.download_button("Download data", rep.model_dump_json(indent=2), file_name=f"creditbridge_{rep.id}.json",
-                       mime="application/json", icon=":material/data_object:", use_container_width=True)
-    if d3.button("New evaluation", icon=":material/add:", use_container_width=True):
+                       mime="application/json", icon=":material/data_object:", width="stretch")
+    if d3.button("New evaluation", icon=":material/add:", width="stretch"):
         st.session_state.pop("wiz", None)
         st.switch_page(PAGE_EVALUATE)
     st.caption(f"Generated in {rep.seconds:.0f}s · {rep.llm_calls} LLM calls · {rep.cache_hits} served from cache · "
@@ -597,7 +608,7 @@ def page_catalogs():
                                    if c.school_type == "community_college" else {}),
                                 "Description": c.description}
                                for c in courses])
-            st.dataframe(df, hide_index=True, use_container_width=True)
+            st.dataframe(df, hide_index=True, width="stretch")
             if st.button(f"Rebuild index for {s}", key=f"idx_{s}"):
                 n = index.build(s, embedder_kind)
                 st.success(f"Indexed {n} courses.")
@@ -640,7 +651,7 @@ def page_transcript():
         m[4].metric("Latency", f"{stats.latency_ms / 1000:.1f}s")
         st.write(f"**Student:** {tr.student_name or '—'}  ·  **School:** {tr.school or '—'}")
         st.dataframe(pd.DataFrame([c.model_dump() for c in tr.courses]), hide_index=True,
-                     use_container_width=True)
+                     width="stretch")
         with st.expander("Validated JSON"):
             st.code(json.dumps(tr.model_dump(), indent=2), language="json")
 
@@ -660,7 +671,7 @@ def page_match():
     else:
         tr = st.session_state["transcript"]
         schools = catalog_ingest.source_first(schools)
-        guess = next((s for s in schools if tr.school and s.lower() in tr.school.lower()), schools[0])
+        guess = next((s for s in schools if tr.school and s.lower() in tr.school.lower()), default_source(schools))
         c1, c2 = st.columns(2)
         src = c1.selectbox("Source school (transcript)", schools, index=schools.index(guess))
         tgt = c2.selectbox("Target school", target_choices(schools, src))
@@ -745,7 +756,7 @@ def page_accuracy():
     else:
         c1, c2, c3 = st.columns(3)
         gt = c1.selectbox("Ground truth", gt_files)
-        esrc = c2.selectbox("Source", schools, key="esrc")
+        esrc = c2.selectbox("Source", schools, index=schools.index(default_source(schools)), key="esrc")
         etgt = c3.selectbox("Target", target_choices(schools, esrc), key="etgt")
         method = st.radio("Matcher", ["baseline", "judge"], horizontal=True,
                           format_func=lambda k: "Embeddings baseline" if k == "baseline"
@@ -797,7 +808,7 @@ def page_accuracy():
                     "In source catalog": "yes" if p.source_found else "no",
                     **({"Status": p.status, "Judge reasoning": p.reasoning} if method == "judge" else {}),
                     "Verified": "yes" if p.verified else "no"} for p in rep.pairs]),
-                    hide_index=True, use_container_width=True)
+                    hide_index=True, width="stretch")
 
 # --------------------------------------------------------------------------- 5. cost
 def page_cost():
@@ -814,7 +825,7 @@ def page_cost():
         m[3].metric("Median latency", f"{df['latency_ms'].median() / 1000:.1f}s")
         df["time"] = pd.to_datetime(df["ts"], unit="s").dt.strftime("%b %d %H:%M:%S")
         st.dataframe(df[["time", "operation", "model", "input_tokens", "output_tokens", "cost_usd",
-                         "latency_ms", "attempts", "ok"]], hide_index=True, use_container_width=True)
+                         "latency_ms", "attempts", "ok"]], hide_index=True, width="stretch")
         hits = df[df["note"].fillna("").str.startswith("cache hit")]
         if len(hits):
             saved = hits["note"].str.extract(r"saved \$([0-9.]+)")[0].astype(float).sum()
