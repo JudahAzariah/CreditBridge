@@ -1,0 +1,12 @@
+# FICTIONAL test answers for the demo fixture schools. Not real articulation data.
+source_code,target_code,verified,note
+CSC-5,CS 010A,yes,
+CSC-17A,CS 010B,yes,
+CSC-17C,CS 010C,yes,
+CSC-11,CS 061,yes,
+CSC-18A,CS 009J,yes,
+MAT-1A,MATH 009A,yes,
+MAT-2,MATH 031,yes,
+MAT-12,STAT 010,yes,
+CSC-21,NONE,yes,user-level OS course; no equivalent
+MAT-1B,MATH 009B,no,draft - not yet checked

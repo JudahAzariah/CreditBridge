@@ -1,0 +1,45 @@
+DEMO STATE UNIVERSITY — GENERAL CATALOG (FICTIONAL TEST FIXTURE)
+
+CS 010A - Introduction to Computer Science I (4 units)
+Problem solving through structured programming of algorithms in C++. Covers variables, expressions, branches, loops, functions, arrays, file input and output, and an introduction to classes and objects.
+
+CS 010B - Introduction to Computer Science II (4 units)
+Prerequisite: CS 010A.
+Object-oriented programming in C++ with substantial programs. Covers recursion, pointers, linked lists, abstract data types, operator overloading, and the standard library.
+
+CS 010C - Introduction to Data Structures and Algorithms (4 units)
+Prerequisite: CS 010B.
+Arrays, lists, stacks, queues, binary search trees, hashing, and heaps. Introduction to algorithm analysis, sorting, and object-oriented concepts such as inheritance and polymorphism.
+
+CS 061 - Machine Organization and Assembly Language Programming (4 units)
+Prerequisite: CS 010A.
+Number representation, logic, machine instructions, memory, addressing modes, interrupts, input and output, and assembly language programming with assemblers and linkers.
+
+CS 009J - Programming in Java (4 units)
+Object-oriented programming in Java: classes, inheritance, interfaces, exception handling, and event-driven graphical programs.
+
+CS 100 - Software Construction (4 units)
+Prerequisite: CS 010C.
+Design and implementation of software systems, development processes, testing, debugging, version control, and professional ethics.
+
+CS 153 - Design of Operating Systems (4 units)
+Prerequisite: CS 061, CS 100.
+Concurrency, scheduling, memory management, file systems, protection, and security in operating system design.
+
+MATH 009A - First-Year Calculus (4 units)
+Limits, continuity, and differentiation of algebraic and transcendental functions with applications.
+
+MATH 009B - First-Year Calculus (4 units)
+Prerequisite: MATH 009A.
+The definite integral, techniques of integration, and applications of integration.
+
+MATH 009C - First-Year Calculus (4 units)
+Prerequisite: MATH 009B.
+Improper integrals, sequences, infinite series, power series, and Taylor series.
+
+MATH 031 - Applied Linear Algebra (5 units)
+Prerequisite: MATH 009B.
+Linear equations, matrices, determinants, vector spaces, linear transformations, eigenvalues, and applications.
+
+STAT 010 - Introduction to Statistics (5 units)
+Descriptive statistics, probability, sampling, estimation, hypothesis testing, and simple linear regression.

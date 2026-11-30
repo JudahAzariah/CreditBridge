@@ -1,0 +1,44 @@
+DEMO VALLEY COLLEGE — COURSE DESCRIPTIONS (FICTIONAL TEST FIXTURE)
+
+Computer Science
+
+CSC-5 - Programming Concepts and Methodology I (4 units)
+Introduction to problem solving and structured programming in C++. Topics include variables, data types, selection, loops, functions, arrays, strings, file input and output, and an introduction to classes.
+
+CSC-17A - Programming Concepts and Methodology II (4 units)
+Prerequisite: CSC-5.
+Continuation of programming in C++ with emphasis on object-oriented design. Topics include pointers, dynamic memory, recursion, linked lists, operator overloading, and abstract data types.
+
+CSC-17C - Data Structures (4 units)
+Prerequisite: CSC-17A.
+Implementation and analysis of stacks, queues, lists, trees, hash tables, heaps, and graphs. Introduction to algorithm analysis with big-O notation and to sorting and searching algorithms.
+
+CSC-11 - Computer Architecture and Assembly Language (3 units)
+Prerequisite: CSC-5.
+Number representation, digital logic basics, machine instructions, memory addressing modes, interrupts, and programming in assembly language with an assembler and linker.
+
+CSC-18A - Java Programming: Objects (3 units)
+Introduction to object-oriented programming in Java including classes, inheritance, interfaces, exceptions, and simple graphical user interfaces.
+
+CSC-21 - Introduction to Operating Systems (3 units)
+Overview of operating system concepts for users, including file management, command-line utilities, processes, and basic shell scripting.
+
+Mathematics
+
+MAT-1A - Calculus I (5 units)
+Prerequisite: MAT-10.
+Limits and continuity, derivatives of algebraic and transcendental functions, applications of the derivative, and an introduction to the definite integral.
+
+MAT-1B - Calculus II (4 units)
+Prerequisite: MAT-1A.
+Techniques of integration, applications of the integral, improper integrals, sequences and infinite series, and power series.
+
+MAT-2 - Linear Algebra (3 units)
+Prerequisite: MAT-1B.
+Systems of linear equations, matrices, determinants, vector spaces, linear transformations, eigenvalues, and eigenvectors.
+
+MAT-12 - Statistics (4 units)
+Descriptive statistics, probability, sampling distributions, confidence intervals, hypothesis testing, correlation, and linear regression with applications.
+
+ART-1 - Art History Survey (3 units)
+A survey of painting, sculpture and architecture from prehistory through the Gothic period.
