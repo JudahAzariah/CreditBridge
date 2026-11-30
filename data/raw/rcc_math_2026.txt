@@ -1,0 +1,507 @@
+MATH-C2210
+Calculus I: Early Transcendentals
+Description: A first course in differential and integral calculus of a single variable.
+Topics include limits and continuity of functions, techniques and applications of
+differentiation, an introduction to integration, and the Fundamental Theorem of Calculus.
+This course is primarily intended for Science, Technology, Engineering, and Mathematics
+(STEM) majors. Students may only receive credit for one of MATH-C2210, MATH-C2210H,
+or MATH-1AE. 54.00 hours lecture and 54.00 hours laboratory. (Letter grade or Pass/No
+Pass option)
+4.00 Units
+Prerequisite: Pre-calculus, or college algebra and trigonometry, or equivalent, or
+placement as determined by the college’s multiple measures assessment process.
+UC, CSU
+(C-ID: MATH 210; MATH-C2210+MATH-C2220=MATH 900S)
+
+MATH-C2210H
+Calculus I: Early Transcendentals - Honors
+Description: A first course in differential and integral calculus of a single variable.
+Topics include limits and continuity of functions, techniques and applications of
+differentiation, an introduction to integration, and the Fundamental Theorem of Calculus.
+This course is primarily intended for Science, Technology, Engineering, and Mathematics
+(STEM) majors. This is an honors course. As an Honors course, this offering provides
+an enriched experience for accelerated students through its limited class size, seminar
+format, and application of higher-level critical thinking skills. Students may only
+receive credit for one of MATH-C2210, MATH-C2210H, or MATH-1AE. 54.00 hours lecture
+and 54.00 hours laboratory. (Letter grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: Pre-calculus, or college algebra and trigonometry, or equivalent, or
+placement as determined by the college’s multiple measures assessment process.
+Limitation on Enrollment (e.g. Performance tryout or audition): Enrollment in the
+Honors Program
+UC, CSU
+(C-ID: MATH 210)
+
+MATH-C2220
+Calculus II: Early Transcendentals
+Description: A second course in differential and integral calculus of a single variable.
+Topics include applications of integration, techniques of integration, infinite sequences
+and series, and the calculus of parametric and polar equations. This course is primarily
+intended for Science, Technology, Engineering, and Mathematics (STEM) majors. 54.00
+hours lecture and 54.00 hours laboratory. (Letter grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: MATH C2210 or MATH C2210H or equivalent, or placement as determined
+by the college’s multiple measures assessment process.
+UC, CSU
+(C-ID: MATH 220; MATH-C2210+MATH-C2220=MATH 900S)
+
+MATH-1AE
+Calculus I: Early Transcendentals – Embedded Support
+Description: A first course in differential and integral calculus of a single variable.
+Topics include limits and continuity of functions, techniques and applications of
+differentiation, an introduction to integration, and the Fundamental Theorem of Calculus.
+This course is primarily intended for Science, Technology, Engineering, and Mathematics
+(STEM) majors. This course includes embedded support. Students may only receive credit
+for MATH-C2210, MATH-C2210H, or MATH-1AE. 90.00 hours lecture and 54.00 hours laboratory.
+(Letter grade or Pass/No Pass option)
+6.00 Units
+Prerequisite: Pre-calculus, or college algebra and trigonometry, or equivalent, or
+placement as determined by the college’s multiple measures assessment process.
+CSU
+
+MATH-1C
+Calculus III
+Description: Vectors in a plane and in space, vector functions, calculus on functions
+of multiple variables, partial derivatives, multiple integrals, line and surface integrals,
+Green's theorem, Stokes' theorem, Divergence theorem, and elementary applications
+to the physical and life sciences. 72.00 hours lecture and 18.00 hours laboratory.
+(Letter grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: MATH C2220
+UC, CSU
+(C-ID: MATH 230)
+
+MATH-2
+Differential Equations
+Description: This is a course in differential equations including both quantitative
+and qualitative methods as well as applications from a variety of disciplines. Introduces
+the theoretical aspects of differential equations, including establishing when solution(s)
+exists, and techniques for obtaining solutions, including linear first and second
+order differential equations, series solutions, Laplace transforms, linear systems,
+and elementary applications to the physical and biological sciences. 72.00 hours lecture.
+(Letter grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: MATH C2220
+UC, CSU
+(C-ID: MATH 240)
+
+MATH-3
+Linear Algebra
+Description: Examines elementary vector space concepts and geometric interpretations
+and develops the techniques and theory to solve and classify systems of linear equations.
+Solution techniques include Gaussian and Gauss-Jordan elimination, Cramer's rule and
+inverse matrices. Investigates the properties of vectors in two, three and finite
+dimensions, leading to the notion of an abstract vector space. Vector space and matrix
+theory are presented including topics such as determinants, linear independence, bases
+and dimension of a vector space, linear transformations and their matrix representations,
+inner products, norms, orthogonality, eigenvalues, eigenvectors, and eigenspaces.
+Selected applications of linear algebra are included. 54.00 hours lecture. (Letter
+grade or Pass/No Pass option)
+3.00 Units
+Prerequisite: MATH C2220
+UC, CSU
+(C-ID: MATH 250)
+
+MATH-5
+Calculus for Business and Life Science
+Description: A study of the techniques of calculus for majors in business, business
+administration, life and social sciences. Emphasis on problem solving and applications.
+Topics include: Functions, graphs, limits, derivatives, integrals, exponential and
+logarithmic functions. 72.00 hours lecture. (Letter grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: MATH 9 or Intermediate Algebra or qualifying placement
+UC, CSU
+(C-ID: MATH 140)
+
+MATH-5E
+Calculus for Business and Life Science with Embedded Support
+Description: A study of the techniques of calculus for majors in business, business
+administration, life and social sciences. Emphasis on problem solving and applications.
+Topics include: Functions, graphs, limits, derivatives, integrals, exponential and
+logarithmic functions. (Review of skills developed in geometry and intermediate algebra:
+area and volume, factoring, graphing, operations on rational and radical expressions,
+linear, exponential and logarithmic expressions and equations, functions including
+composition and inverses, and an in-depth focus on linear and quadratic functions.)
+108.00 hours lecture. (Letter grade or Pass/No Pass option)
+6.00 Units
+Prerequisite: Intermediate Algebra or qualifying placement
+CSU
+
+MATH-9
+BSTEM College Algebra
+Description: College-level algebra for those majoring in business, science, technology,
+engineering, and mathematics: polynomial, rational, radical, absolute value, exponential,
+and logarithmic functions and their graphs; systems of equations; theory of polynomial
+equations; analytic geometry; sequences and series. Students cannot receive credit
+for MAT-9 if they have already received credit for MAT-10 or MAT-23. 90.00 hours lecture.
+(Letter grade or Pass/No Pass option)
+5.00 Units
+Prerequisite: Intermediate Algebra or Qualifying Placement
+UC, CSU
+
+MATH-9E
+BSTEM College Algebra with Embedded Support
+Description: College-level algebra for those majoring in business, science, technology,
+engineering, and mathematics: polynomial, rational, radical, absolute value, exponential,
+and logarithmic functions and their graphs; systems of equations; theory of polynomial
+equations; analytic geometry; sequences and series. This course has embedded support.
+Students cannot receive credit for MAT-9E if they have already received credit for
+MAT-9, MAT-10 or MAT-23.
+(Embedded support topics include a review of skills developed in arithmetic and algebra:
+operations on real numbers, simplifying algebraic expressions, factoring, graphing
+linear functions, operations on rational and radical expressions, linear and quadratic
+expressions and equations. Topics are taught strategically throughout the semester
+to provide a "just in time" instruction of skills needed to master concepts in college-level
+algebra as they arise.) 108.00 hours lecture. (Letter grade or Pass/No Pass option)
+6.00 Units
+Prerequisite: Intermediate Algebra or Qualifying Placement
+CSU
+
+MATH-10
+Precalculus
+Description: Preparation for calculus: Polynomial, absolute value, radical, rational,
+exponential, logarithmic, and trigonometric functions and their graphs; analytic geometry,
+polar coordinates, sequences, and series. Students cannot receive credit for MAT-10
+if they have already received credit for MAT-9 or MAT-23. 90.00 hours lecture. (Letter
+grade or Pass/No Pass option)
+5.00 Units
+Prerequisite: MATH 36 or qualifying placement
+UC, CSU
+(C-ID: MATH 155)
+
+MATH-11
+College Algebra
+Description: This course is intended for students majoring in Liberal Arts and Humanities.
+The topics covered in this course develop the understanding and use of real-world
+applications of polynomial, radical, rational, absolute value, exponential and logarithmic
+functions; systems of equations; polynomial equations; permutations and combinations;
+analytic geometry; and linear programming. 72.00 hours lecture. (Letter grade or Pass/No
+Pass option)
+4.00 Units
+Prerequisite: Intermediate Algebra or qualifying placement level.
+UC, CSU
+(C-ID: MATH 150)
+
+MATH-11E
+College Algebra with Embedded Support
+Description: Intended for students majoring in Liberal Arts and Humanities. Topics
+covered develop the understanding and use of real-world applications of polynomial,
+radical, rational, absolute value, exponential and logarithmic functions; systems
+of equations; polynomial equations; permutations and combinations; analytic geometry;
+and linear programming. This course has embedded support. [Embedded support topics
+include a review of skills developed in arithmetic and algebra; operations on real
+numbers, simplifying algebraic expressions, factoring, graphing linear functions,
+operations on rational and radical expressions, linear and quadratic expressions and
+equations. Topics are taught strategically throughout the semester to provide a "just
+in time" instruction of skills needed to master concepts in college-level algebra
+as they arise.] 108.00 hours lecture. (Letter grade or Pass/No Pass option)
+6.00 Units
+Prerequisite: Intermediate Algebra or qualifying placement.
+CSU
+
+MATH-23
+Trigonometry & Precalculus
+Description: An accelerated college level math course designed to prepare students
+for calculus. Students will study polynomial, absolute value, radical, rational, exponential,
+and logarithmic functions, analytic geometry, and polar coordinates. The study of
+trigonometric functions, their inverses and their graphs, identities and proofs related
+to trigonometric expressions, trigonometric equations, solving right triangles, solving
+triangles using the Law of Cosines and the Law of Sines, and an introduction to vectors.
+Students who receive credit for MATH-23 cannot receive credit for MATH-10 and MATH-36
+or MATH-9 and MATH-36. 90.00 hours lecture and 54.00 hours laboratory. (Letter grade
+or Pass/No Pass option)
+6.00 Units
+Prerequisite: Intermediate Algebra or qualifying placement
+UC, CSU
+
+MATH-25
+Mathematics for the Liberal Arts Student
+Description: A college level survey course of selected topics from the history and
+development of mathematics, patterns and inductive reasoning, set theory and deductive
+reasoning, geometry, probability, statistics, and problem solving. You may cover 2
+of the following topics: dimensional analysis, geometry, mathematics of different
+bases, or development of numerical systems from ancient cultures. It is designed for
+students majoring in liberal arts, education, or communication. Calculators or computers
+may be used for selected topics. 54.00 hours lecture. (Letter grade or Pass/No Pass
+option)
+3.00 Units
+Prerequisite: Intermediate algebra or Qualifying Placement
+UC, CSU
+
+MATH-25E
+Mathematics for the Liberal Arts Student with Embedded Support
+Description: A survey of selected topics from the history and development of mathematics,
+patterns and inductive reasoning, set theory and deductive reasoning, geometry, probability,
+statistics, and problem solving. Two of the following topics may be covered: dimensional
+analysis, geometry, mathematics of different bases, or development of numerical systems
+from ancient cultures. Designed for students majoring in liberal arts, education,
+or communication. Calculators or computers may be used for selected topics. [Review
+of skills from an elementary and intermediate algebra course: Rounding integer values,
+translating phrases into mathematical expressions, solving problems using percent
+and decimals, evaluating expressions containing exponents, solving linear equations,
+applying the four basic operations to real numbers, graphing and writing linear equations
+using slope and y-intercept, and simplifying expressions using order of operations.]
+90.00 hours lecture. (Letter grade or Pass/No Pass option)
+5.00 Units
+Prerequisite: Intermediate Algebra or Qualifying Placement
+CSU
+
+MATH-26
+Math for Elementary School Teachers
+Description: Focuses on the development of quantitative reasoning skills. Real number
+systems and subsystems are explored. Comprehension and analysis of mathematical concepts
+and applications of logical reasoning are emphasized. 72.00 hours lecture. (Letter
+grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: Intermediate algebra or qualifying placement.
+UC, CSU
+(C-ID: MATH 120)
+
+MATH-36
+Trigonometry
+Description: The study of trigonometric functions, their inverses and their graphs;
+identities and proofs related to trigonometric expressions; solving trigonometric
+equations; solving right triangles; solving oblique triangles using the law of sines
+and cosines; polar coordinates; complex numbers; introduction to vectors and elements
+of geometry important to the foundation of trigonometry. 72.00 hours lecture. (Letter
+grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: MATH 9 or qualifying placement
+CSU
+(C-ID: MATH 851)
+
+MATH-39
+Preparation for Calculus I
+Description: An intensive course designed to provide the foundational algebra and
+trigonometry skills necessary for success in first-semester calculus. Classroom instruction
+integrates lab activities. Students cannot receive credit for MATH-39 if they have
+already received credit for MATH-10, MAT-9, or MAT-23. 54.00 hours lecture and 54.00
+hours laboratory. (Pass/No Pass only)
+4.00 Units
+Prerequisite: Placement as determined by the college’s multiple measures assessment
+process or completion of a course taught at or above the level of intermediate algebra.
+CSU
+
+MATH-70A
+Foundations of Data Science
+Description: Basic programming and statistical concepts. Includes programming for
+data cleansing, manipulation, visualization, and statistical computation for intelligence
+gathering. Students will apply common built-in language functions for analysis of
+real-world datasets, including global and local economic data, commercial business,
+document collections, and social networks. Also delves into machine learning and data
+driven decision-making using statistical concepts like hypothesis testing, confidence
+intervals via bootstrapping, regression and inference for regression, and predictive
+modeling. Students will also learn about social issues surrounding data privacy and
+ownership. 54.00 hours lecture and 18.00 hours laboratory. (Same as CIS-70A) (Letter
+grade or Pass/No Pass option)
+3.00 Units
+Prerequisite: Intermediate Algebra or qualifying placement level
+UC, CSU
+
+MATH-70B
+Statistics for STEM
+Description: An introduction to descriptive and inferential statistics, emphasizing
+the combined use of mathematics and programming for Data Science applications. A hands-on
+experience with data analysis using modern statistical software, including the interpretation
+of statistical findings. Topics include numerical and graphical summarization of central
+tendency and spread, probability, normal, binomial, and Poisson distributions. This
+course also addresses sampling distributions, t-distribution, the chi-squared distribution,
+estimation, hypothesis testing, Analysis of Variance, linear and multiple regression,
+and non-parametric tests. Students will work with big data and complete a research
+project employing simple statistical inference and advanced modeling techniques. 72.00
+hours lecture and 18.00 hours laboratory. (Letter grade or Pass/No Pass option)
+4.00 Units
+Prerequisite: MATH C2210 or qualifying placement
+Advisory: CIS 1A
+UC, CSU
+
+MATH-101A
+Corequisite Support for Math C2210
+Description: A concurrent corequisite course containing pre-calculus concepts designed
+to support students in MATH-C2210 (Calculus I). The course includes a review of topics
+covered in college algebra and trigonometry as appropriate, based on individual student
+needs. Topics are taught strategically throughout the semester to provide a "just
+in time" instruction of skills needed to master concepts in MATH-C2210 as they arise.
+A diverse approach to problem-solving processes and enhancement of study strategies
+will prepare the student for later university courses. 36.00 hours lecture. (Pass/No
+Pass only)
+2.00 Units
+Prerequisite: None.
+Corequisite: MATH C2210
+
+MATH-105
+Corequisite Support for Math 5
+Description: A concurrent co-requisite course containing geometry and algebra concepts
+designed to support students in Calculus for Business and Life Science. Topics include
+a review of skills developed in geometry and intermediate algebra: area and volume,
+factoring, graphing, operations on rational and radical expressions, linear, exponential
+and logarithmic expressions and equations, functions including composition and inverses,
+and an in-depth focus on linear and quadratic functions. Topics are taught strategically
+throughout the semester to provide a "just in time" instruction of skills needed to
+master concepts in MAT 5 as they arise in that course. A diverse approach to problem
+solving processes and enhancement of study strategies will prepare the student for
+later university courses. 36.00 hours lecture. (Pass/No Pass only)
+2.00 Units
+Prerequisite: Qualifying Placement
+Corequisite: MATH 5
+
+MATH-109
+Corequisite Support for MATH-9
+Description: A concurrent corequisite course containing arithmetic and basic algebra
+concepts designed to support students in BSTEM College Algebra. Topics include a review
+of skills developed in arithmetic and algebra: operations on real numbers, simplifying
+algebraic expressions, factoring, graphing linear functions, operations on rational
+and radical expressions, linear and quadratic expressions and equations. Topics are
+taught strategically throughout the semester to provide a "just in time" instruction
+of skills needed to master concepts in MATH-9 as they arise. A diverse approach to
+problem-solving processes and enhancement of study strategies will prepare the student
+for later university courses. 18.00 hours lecture. (Pass/No Pass only)
+1.00 Units
+Prerequisite: None.
+Corequisite: MATH 9
+
+MATH-111
+Corequisite Support Course for MATH-11
+Description: A concurrent corequisite course containing arithmetic and basic algebra
+concepts designed to support students in College Algebra. Topics include a review
+of skills developed in arithmetic and algebra; operations on real numbers, simplifying
+algebraic expressions, factoring, graphing linear functions, operations on rational
+and radical expressions, linear and quadratic expressions and equations. Topics are
+taught strategically throughout the semester to provide a "just in time" instruction
+of skills needed to master concepts in MATH-11 as they arise. A diverse approach to
+problem-solving processes and enhancement of study strategies will prepare the student
+for later university courses. 36.00 hours lecture. (Pass/No Pass only)
+2.00 Units
+Prerequisite: None.
+Corequisite: MATH 11
+
+MATH-112
+Corequisite Support for STAT C1000
+Description: A concurrent corequisite course containing arithmetic and algebraic concepts
+designed to support students in Statistics. Topics include a review of skills developed
+in algebra: order of operations, scientific notation, conversion between fractions,
+decimals, and percents, solving linear equations, and using the symbols, notation,
+and vocabulary of algebra. Topics are taught strategically throughout the semester
+to provide a "just in time" instruction of skills needed to master concepts in STAT
+C1000 as they arise in that course. A diverse approach to problem solving processes
+and enhancement of study strategies will prepare the student for later university
+courses. 36.00 hours lecture. (Pass/No Pass only)
+2.00 Units
+Prerequisite: Qualifying Placement
+Corequisite: STAT C1000
+
+MATH-125
+Corequisite Support for MATH-25
+Description: A concurrent corequisite course containing algebra concepts designed
+to support the students taking MATH-25 (Mathematics for Liberal Arts Students). Topics
+include a review of skills from an elementary and intermediate algebra course: Rounding
+integer values, translating phrases into mathematical expressions, solving problems
+using percent and decimals, evaluating expressions containing exponents, solving linear
+equations, applying the four basic operations to real numbers, graphing and writing
+linear equations using slope and y-intercept, and simplifying expressions using order
+of operations. Topics are taught strategically throughout the semester to provide
+“just in time" instruction of skills needed to master concepts in MAT 25 as they arise
+in that course. A diverse approach to problem solving processes and enhancement of
+study strategies will prepare the student for later university courses. 36.00 hours
+lecture. (Pass/No Pass only)
+2.00 Units
+Prerequisite: Qualifying Placement
+Corequisite: MATH 25
+
+MATH-139
+Corequisite Support for MATH-39
+Description: A concurrent corequisite course containing arithmetic and basic algebra
+concepts designed to support students in Foundations of Calculus I. A diverse approach
+to problem-solving processes and enhancement of study strategies will prepare the
+student for later university and college courses. 36.00 hours lecture and 1.00 hours
+laboratory. (Pass/No Pass only)
+2.00 Units
+Prerequisite: None.
+Corequisite: MATH 39
+
+MATH-801
+Elementary Algebra Review - Algebraic Expressions
+Description: Designed for students that need to review the basic operations on real
+numbers and algebraic expressions. Self-paced, open-entry/open-exit, where students
+are required to do the majority of their coursework independently. Each student follows
+a sequential series of modules for the specified content. Students meet with their
+instructor for the end of course test and as needed for one-on-one instruction or
+small group study for the duration of the students’ enrollment in the course. 18.00
+hours lecture. (Pass/No Pass only)
+Non-Credit
+Prerequisite: None.
+Corequisite: MATH C2210 or MATH C2210H or MATH C2220 or MATH 1C or MATH 2 or MATH
+3 or MATH 5 or MATH 9 or MATH 10 or MATH 11 or STAT C1000 or STAT C1000H or MATH 23
+or MATH 25 or MATH 26 or MATH 36 or MATH 70A or MATH 70B
+
+MATH-802
+Elementary Algebra Review - Factoring
+Description: Designed for students that need to review factoring of polynomials. Self-paced,
+open-entry/open-exit, where students are required to do the majority of their coursework
+independently. Each student follows a sequential series of modules for the specified
+content. Students meet with their instructor for the end of course test and as needed
+for one-on-one instruction or small group study for the duration of the students’
+enrollment in the course. 18.00 hours lecture. (Pass/No Pass only)
+Non-Credit
+Prerequisite: None.
+Corequisite: MATH C2210 or MATH C2210H or MATH C2220 or MATH 1C or MATH 2 or MATH
+3 or MATH 5 or MATH 9 or MATH 10 or MATH 11 or STAT C1000 or STAT C1000H or MATH 23
+or MATH 25 or MATH 26 or MATH 36 or MATH 70A or MATH 70B
+
+MATH-803
+Elementary Algebra Review - Equation Solving
+Description: Designed for students that need to review solving algebraic equations.
+Self-paced, open-entry/open-exit, where students are required to do the majority of
+their coursework independently. Each student follows a sequential series of modules
+for the specified content. Students meet with their instructor for the end of course
+test and as needed for one-on-one instruction or small group study for the duration
+of the students’ enrollment in the course. 18.00 hours lecture. (Pass/No Pass only)
+Non-Credit
+Prerequisite: None.
+Corequisite: MATH C2210 or MATH C2210H or MATH C2220 or MATH 1C or MATH 2 or MATH
+3 or MATH 5 or MATH 9 or MATH 10 or MATH 11 or STAT C1000 or STAT C1000H or MATH 23
+or MATH 25 or MATH 26 or MATH 36 or MATH 70A or MATH 70B
+
+MATH-804
+Elementary Algebra Review - Graphing
+Description: Designed for students that need to review graphing functions. Self-paced,
+open-entry/open-exit, where students are required to do the majority of their coursework
+independently. Each student follows a sequential series of modules for the specified
+content. Students meet with their instructor for the end of course test and as needed
+for one-on-one instruction or small group study for the duration of the students’
+enrollment in the course. 18.00 hours lecture. (Pass/No Pass only)
+Non-Credit
+Prerequisite: None.
+Corequisite: MATH C2210 or MATH C2210H or MATH C2220 or MATH 1C or MATH 2 or MATH
+3 or MATH 5 or MATH 9 or MATH 10 or MATH 11 or STAT C1000 or STAT C1000H or MATH 23
+or MATH 25 or MATH 26 or MATH 36 or MATH 70A or MATH 70B
+
+CIS-1A
+Introduction to Computer Information Systems
+Description: Examination of information systems and their role in business. Focus
+on information systems, database management systems, networking, e-commerce, ethics
+and security, computer systems hardware and software components. Application of these
+concepts and methods through hands-on projects developing computer-based solutions
+to business problems. Utilizing a systems approach students will use databases, spreadsheets,
+word processors, presentation graphics, and the Internet to solve business problems
+and communicate solutions. 54.00 hours lecture and 18.00 hours laboratory. (TBA Option)
+(Letter grade only)
+3.00 Units
+Prerequisite: None.
+UC, CSU
+(C-ID: ITIS 120)
+
+CIS-30A
+Introduction to Python Programming
+Description: Combined features of Python are suitable for program development. Practical
+applications of Python may be found in the prominent fields of many different sciences
+field. Introduces the beginner or curious programmer to Python and basic programming
+concepts through a series of practical hands-on exercises following concept lecture
+and discussions. Provides an overview of the history and use of Python in scripting,
+web and software development and security. Emphasizes principles of software development,
+style, and testing. Focuses on programming and problem solving using Python programming
+language. 48.00 hours lecture and 27.00 hours laboratory.
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 1A, CIS 5
+UC, CSU

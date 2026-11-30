@@ -1,0 +1,141 @@
+CSC-2
+Fundamentals of Systems Analysis
+Description: A systematic methodology for analyzing a business problem or opportunity, determining what role, if any, computer-based technologies can play in addressing the business need, articulating business requirements for the technology solution, specifying alternative approaches to acquiring the technology capabilities needed to address the business requirements, and specifying the requirements for the information systems solution in particular, in-house development, development from third-party providers, or purchased commercial-off-the-shelf packages. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-2) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+CSU
+CSC-5
+Programming Concepts and Methodology I:C++
+Description: Introduction to the discipline of computer science incorporating problem definitions, algorithm development, and structured programming logic for business, scientific and mathematical applications. The C++ language will be used for programming problems. 54.00 hours lecture and 54.00 hours laboratory. (TBA Option) (Same as CIS-5) (Letter grade only)
+
+4.00 Units
+Prerequisite: None.
+Advisory: CIS 1A
+UC, CSU
+(C-ID: COMP 122; ITIS 130)
+CSC-6
+Discrete Mathematics for Computer Science
+Description: Fundamental topics for Computer Science such as logic, proof techniques, sets, basic counting rules, relations, functions and recursion, graphs and trees. 54.00 hours lecture. (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: MATH 10
+Advisory: CSC 5 or CIS 5
+CSC-7
+Discrete Structures
+Description: This course is an introduction to the discrete structures used in Computer Science with an emphasis on their applications. Topics covered include: Functions, Relations and Set; Basic Logic; Proof Techniques; Basics of Counting; Graphs and Trees; and Discrete Probability. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-7) (Letter grade only)
+
+3.00 Units
+Prerequisite: CSC 5 or CIS 5
+UC, CSU
+(C-ID: COMP 152)
+CSC-8
+Programming Concepts: Python
+Description: Introduction to the discipline of computer science incorporating problem definitions, algorithm development, and structured programming logic for business, scientific, and mathematical applications. The Python language will be used for programming projects. 54.00 hours lecture. (Letter grade only)
+
+3.00 Units
+Prerequisite: MATH 5 or STAT C1000 or MATH 36
+UC, CSU
+CSC-11
+Computer Architecture and Organization: Assembly
+Description: An introduction to microprocessor architecture and assembly language programming. The relationship between hardware and software will be examined in order to understand the interaction between a program and the total system. Mapping of statements and constructs in a high-level language onto sequences of machine instructions is studied as well as the internal representation of simple data types and structures. Numerical computation is performed, noting the various data representation errors and potential procedural errors. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-11) (Letter grade only)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CSC 5 or CIS 5
+UC, CSU
+(C-ID: COMP 142)
+CSC-12
+PHP Dynamic Web Site Programming
+Description: Dynamic web site programming using PHP. Fundamentals of server-side web programming. Introduction to database-driven web sites, using PHP to access a database such as MySQL. Web applications such as user registration, content management, and e-commerce. This course is intended for students already familiar with the fundamentals of programming and HTML. 54.00 hours lecture and 18.00 hours laboratory. (TBA Option) (Same as CIS-12) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 5 or CSC 5 and CIS 72A and CIS 14A or CSC 14A
+UC, CSU
+CSC-14A
+Web Programming: JavaScript
+Description: Fundamentals of JavaScript programming for the world wide web for students already familiar with the fundamentals of programming and HTML. Language features will include control structures, functions, arrays, JavaScript objects, browser objects and events. Web applications will include image rollovers, user interactivity, manipulating browser windows, form validation and processing, cookies, creating dynamic content, and Dynamic HTML programming. 54.00 hours lecture and 18.00 hours laboratory. (TBA Option) (Same as CIS-14A) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: Previous programming experience and knowledge of HTML, CIS 5 or CSC 5 and CIS 72A
+CSU
+CSC-17A
+Programming Concepts and Methodology II: C++
+Description: The application of software engineering techniques to the design and development of large programs; data abstraction, structures, and associated algorithms. A comprehensive study of the syntax and semantics of the C++ language and the methodology of Object-Oriented program development. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-17A) (Letter grade only)
+
+3.00 Units
+Prerequisite: CIS 5 or CSC 5
+UC, CSU
+(C-ID: COMP 132)
+CSC-17B
+C++ Programming: Advanced Objects
+Description: This is an advanced C++ programming course for students familiar with object-oriented programming that implements basic graphical user interfaces. An emphasis will be placed on advanced concepts associated with complex business and gaming applications that utilize exception handling, multithreading, multimedia, and database connectivity. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-17B) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 17A or CSC 17A
+UC, CSU
+CSC-17C
+C++ Programming: Data Structures
+Description: This course offers a thorough presentation of the essential principles and practices of data structures using the C++ programming language. The course emphasizes abstract data types, software engineering principles, lists, stacks, queues, trees, graphs, and the comparative analysis of algorithms. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-17C) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 17A or CSC 17A
+UC, CSU
+CSC-18A
+Java Programming: Objects
+Description: An introduction to Java programming for students already experienced in the fundamentals of programming. An emphasis will be placed upon object- oriented programming. Other topics include graphical interface design and typical swing GUI components. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-18A) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 5 or CSC 5
+UC, CSU
+CSC-18B
+Java Programming: Advanced Objects
+Description: Advanced Java programming course for students familiar with object-oriented programming and utilization of basic graphical interface techniques. An emphasis will be placed on advanced concepts associated with Business, E-Commerce and Gaming applications that utilize exception handling, multithreading, multimedia, and database connectivity. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-18B) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 18A or CSC 18A
+UC, CSU
+CSC-18C
+Java Programming: Data Structures
+Description: This course offers a thorough presentation of the essential principles and practices of data structures using the Java programming language. The course emphasizes abstract data types, software engineering principles, lists, stacks, queues, trees, graphs, and the comparative analysis of algorithms. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-18C) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 18A or CSC 18A
+UC, CSU
+CSC-20
+Systems Analysis and Design
+Description: Structured design techniques for the development and implementation of computerized business applications. Course includes project planning, analysis of current system, design of a new system, implementation, consideration of data base design and development; file organization, and modular programming techniques. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-20) (Letter grade only)
+
+3.00 Units
+Prerequisite: CIS 2 or CSC 2
+Advisory: CIS 62
+CSU
+CSC-61
+Introduction to Database Theory
+Description: An introduction to the core concepts in data and information management. It is centered around the core skills of identifying organizational information requirements, modeling them using conceptual data modeling techniques, converting the conceptual data models into relational data models and verifying its structural characteristics with normalization techniques, and implementing and utilizing a relational database using an industrial-strength database management system. The course will also include coverage of basic database administration tasks and key concepts of data quality and data security. In addition to developing database applications, the course helps the students understand how large-scale packaged systems are highly dependent on the use of Database Management Systems (DBMSs). Building on the transactional database understanding, the course provides an introduction to data and information management technologies that provide decision support capabilities under the broad business intelligence umbrella. 54.00 hours lecture and 18.00 hours laboratory. (TBA Option) (Same as CIS-61) (Letter grade or Pass/No Pass option)
+
+3.00 Units
+Prerequisite: None.
+Advisory: CIS 3 and CAT 30 or CAT 30A
+CSU
+CSC-62
+Microsoft Access
+Description: Provides a comprehensive introduction to the implementation of database management systems using Microsoft Access. Hands-on experience in modeling work problems and transforming them to a relational data model. Students will design data tables to efficiently store data. Students will be shown techniques for entering, changing, and deleting data using datasheets and forms. Students will learn to filter and modify data using queries and to output data using both forms and reports. Access macros will be applied to forms and reports. Students will be presented with database projects to reinforce lectures. 54.00 hours lecture and 18.00 hours laboratory. (TBA Option) (Same as CIS-62) (Letter grade only)
+
+3.00 Units
+Prerequisite: None.
+CSU
+CSC-63
+Introduction to Structured Query Language (SQL)
+Description: Introduction to the relational database management system industry standard - Structured Query Language (SQL). Students will analyze, design, and implement database schema using the SQL programming language. SQL will be utilized to develop a database structure (DDL). The student will use SQL to create both Select and action queries(DML). Joins, Unions, Differences and sub-query statements will be covered. Both the Access and Oracle SQL statements will be covered. 45.00 hours lecture and 27.00 hours laboratory. (TBA Option) (Same as CIS-63) (Letter grade only)
+
+3.00 Units
+Prerequisite: None.
+CSU		
