@@ -41,7 +41,7 @@ Open `.env` and paste your Claude API key after `ANTHROPIC_API_KEY=`. Then check
 (no API key or internet needed; tests use a mock LLM and fictional schools):
 
 ```bash
-pytest -q          # expect: 91 passed
+pytest -q          # expect: 99 passed
 ```
 
 ## 2. Data
@@ -275,7 +275,7 @@ app.py                Streamlit app: student pages + pipeline lab
 api.py                FastAPI endpoints
 scripts/              ingest_catalog, import_transferability, run_eval, compare_matchers, benchmark,
                       make_synthetic_transcript, make_benchmark_set
-tests/                91 tests (mock LLM + fake Claude client), fictional fixture schools
+tests/                99 tests (mock LLM + fake Claude client), fictional fixture schools
 data/raw/             catalog source text        data/catalogs/   extracted course records
 data/ground_truth/    ASSIST rows + provenance   data/transcripts/ synthetic transcripts
 ```
@@ -289,5 +289,12 @@ Not committed (rebuilt or created locally): `.env`, `data/index/`, `data/usage.s
 - Model and prices are set in `.env`. The defaults are Claude Sonnet 5.5 (`claude-sonnet-5-5`)
   at $2 input / $10 output per million tokens.
 - Quarter-system schools are listed in `CREDITBRIDGE_QUARTER_SCHOOLS` (default: UC Riverside).
+- API failures never crash the app. Each call waits at most `CREDITBRIDGE_API_TIMEOUT` seconds
+  (default 60) and the SDK retries connection errors, rate limits and server errors
+  `CREDITBRIDGE_API_RETRIES` times (default 2). A failure while reading a transcript shows a plain
+  message; a failure while judging one course sends that course to Advisor Review and the rest of
+  the report still finishes.
+- The app loads the embedding model in the background when it starts, so the first analysis is not
+  slowed by it. Open the app a minute before a demo.
 - The frontend is Streamlit (the proposal's stated fallback), not React.
 - No embedding-model download possible? Set `CREDITBRIDGE_EMBEDDER=tfidf`.

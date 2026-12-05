@@ -202,8 +202,15 @@ def judge_transcript(courses: list[TranscriptCourse], *, source_school: str, tar
     done = 0
 
     def one(m: MatchResult) -> JudgedMatch:
-        return judge_match(m, source=catalog_ingest.find(source_catalog, m.source_code),
-                           target_school=target_school)
+        try:
+            return judge_match(m, source=catalog_ingest.find(source_catalog, m.source_code),
+                               target_school=target_school)
+        except llm.LLMError as e:                   # one course failing must not sink the report
+            return JudgedMatch(source_code=m.source_code, source_title=m.source_title,
+                               source_found_in_catalog=m.source_found_in_catalog, candidates=m.candidates,
+                               ranking=[c.code for c in m.candidates], judged=False, status="advisor",
+                               advisor_reason=f"CreditBridge could not judge this course: {e}",
+                               reasoning="The judge call failed, so no prediction was made for this course.")
 
     out = []
     with ThreadPoolExecutor(max_workers=max(1, config.JUDGE_WORKERS)) as pool:

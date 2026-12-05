@@ -37,7 +37,29 @@ def _client():
 
     if not config.ANTHROPIC_API_KEY:
         raise LLMError("ANTHROPIC_API_KEY is not set. Add it to your .env file.")
-    return anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY)
+    return anthropic.Anthropic(api_key=config.ANTHROPIC_API_KEY, timeout=config.API_TIMEOUT,
+                               max_retries=config.API_RETRIES)
+
+
+def _friendly(e: Exception) -> str:
+    """A message a student can act on, for an error raised by the Anthropic SDK."""
+    import anthropic
+
+    if isinstance(e, anthropic.AuthenticationError):
+        return "The Claude API key was rejected. Check ANTHROPIC_API_KEY in your .env file."
+    if isinstance(e, anthropic.PermissionDeniedError):
+        return "This API key is not allowed to use the configured model. Check CREDITBRIDGE_MODEL."
+    if isinstance(e, anthropic.NotFoundError):
+        return f"The model '{config.MODEL}' was not found. Check CREDITBRIDGE_MODEL in your .env file."
+    if isinstance(e, anthropic.RateLimitError):
+        return "The Claude API is rate limiting requests right now. Wait a minute and try again."
+    if isinstance(e, anthropic.APITimeoutError):
+        return f"The Claude API did not answer within {config.API_TIMEOUT:.0f} seconds. Try again."
+    if isinstance(e, anthropic.APIConnectionError):
+        return "Could not reach the Claude API. Check your internet connection and try again."
+    if isinstance(e, anthropic.InternalServerError):
+        return "The Claude API had a temporary problem. Try again in a moment."
+    return f"The Claude API returned an error: {str(e)[:200]}"
 
 
 def _tool_use_input(response) -> dict:
@@ -97,7 +119,16 @@ def structured_call(
 
     for attempt in (1, 2):  # one retry, with the validation error fed back
         stats.attempts = attempt
-        response = _create(client, system=system, messages=messages, tool=tool, max_tokens=max_tokens)
+        try:
+            response = _create(client, system=system, messages=messages, tool=tool, max_tokens=max_tokens)
+        except Exception as e:                      # SDK errors: network, rate limit, auth, server
+            import anthropic
+            if not isinstance(e, anthropic.APIError):
+                raise
+            stats.latency_ms = int((time.perf_counter() - t0) * 1000)
+            stats.cost_usd = usage_log.record(operation, config.MODEL, stats.input_tokens, stats.output_tokens,
+                                              stats.latency_ms, attempt, False, f"API error: {type(e).__name__}")
+            raise LLMError(_friendly(e)) from e
         stats.input_tokens += response.usage.input_tokens
         stats.output_tokens += response.usage.output_tokens
         try:

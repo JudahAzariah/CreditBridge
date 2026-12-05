@@ -32,6 +32,7 @@ import csv
 import hashlib
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Optional
 
 from . import baseline, catalog_ingest, config, judge, rules, sequence
 from .schemas import code_keys
@@ -454,3 +455,19 @@ def pool(reports: list[EvalReport]) -> EvalReport:
             out.pairs.append(PairResult(**{**p.__dict__, "source_code": f"{i}:{p.source_code}"}))
         out.cost_usd += r.cost_usd
     return out
+
+
+def guess_schools(ground_truth: Path, schools: list[str]) -> tuple[Optional[str], Optional[str]]:
+    """(source, target) school a ground-truth file belongs to: the loaded catalogs that contain the
+    most of its source codes and of its target codes. None where no catalog contains any."""
+    rows, _ = load_ground_truth(ground_truth, include_unverified=True)
+    catalogs = {s: catalog_ingest.load(s) for s in schools}
+
+    def best(codes: set[str]) -> Optional[str]:
+        scores = {s: sum(catalog_ingest.find(cat, c) is not None for c in codes) for s, cat in catalogs.items()}
+        top = max(scores.values(), default=0)
+        return next((s for s, n in scores.items() if n == top), None) if top else None
+
+    source = best({r["source_code"] for r in rows})
+    target = best({r["target_code"] for r in rows if r["target_code"].strip().upper() != "NONE"})
+    return source, (target if target != source else None)

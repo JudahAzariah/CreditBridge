@@ -26,6 +26,27 @@ from creditbridge.schemas import Transcript, TranscriptCourse
 
 st.set_page_config(page_title="CreditBridge", page_icon="🌉", layout="wide")
 
+
+@st.cache_resource(show_spinner=False)
+def _warm_up() -> bool:
+    """Load the embedding model and vector index in the background, once per server, so the first
+    analysis does not wait for them."""
+    import threading
+
+    def work() -> None:
+        try:
+            for school in catalog_ingest.list_schools():
+                if index.is_built(school):
+                    index.search(school, "warm up", k=1)
+        except Exception:      # warming up is best effort; the real request reports any problem
+            pass
+
+    threading.Thread(target=work, daemon=True).start()
+    return True
+
+
+_warm_up()
+
 # --------------------------------------------------------------------------- look and feel
 STATUS = {   # key: (label, icon, text colour, background)
     "match": ("Match", "✓", "#0F5F5A", "#DDF1EE"),
@@ -106,6 +127,12 @@ def pill(status: str) -> str:
 def cards(*items: str) -> str:
     """Stat cards in a grid that drops to fewer columns on narrow screens."""
     return f'<div class="cb-grid">{"".join(items)}</div>'
+
+
+def last_schools() -> tuple[str | None, str | None]:
+    """Source and target of the most recent saved report, so a new evaluation starts where the last one did."""
+    saved = report.list_saved()
+    return (saved[0].source_school, saved[0].target_school) if saved else (None, None)
 
 
 def default_source(schools: list[str]) -> str:
@@ -279,12 +306,12 @@ def page_evaluate():
     if wiz["step"] == 1:
         st.subheader("Where are you transferring from and to?")
         c1, c2 = st.columns(2)
-        src = c1.selectbox("Your current school (source)", schools,
-                           index=schools.index(wiz["source"] if wiz.get("source") in schools
-                                               else default_source(schools)))
+        last_src, last_tgt = last_schools()
+        src_default = next((x for x in (wiz.get("source"), last_src) if x in schools), default_source(schools))
+        src = c1.selectbox("Your current school (source)", schools, index=schools.index(src_default))
         targets = target_choices(schools, src)
-        tgt = c2.selectbox("School you want to transfer to (target)", targets,
-                           index=targets.index(wiz["target"]) if wiz.get("target") in targets else 0)
+        tgt_default = next((x for x in (wiz.get("target"), last_tgt) if x in targets), targets[0])
+        tgt = c2.selectbox("School you want to transfer to (target)", targets, index=targets.index(tgt_default))
         for col, school in ((c1, src), (c2, tgt)):
             courses = catalog_ingest.load(school)
             year = catalog_years(courses)
@@ -756,8 +783,12 @@ def page_accuracy():
     else:
         c1, c2, c3 = st.columns(3)
         gt = c1.selectbox("Ground truth", gt_files)
-        esrc = c2.selectbox("Source", schools, index=schools.index(default_source(schools)), key="esrc")
-        etgt = c3.selectbox("Target", target_choices(schools, esrc), key="etgt")
+        g_src, g_tgt = evaluate.guess_schools(config.GROUND_TRUTH_DIR / gt, schools)   # the file's own schools
+        esrc = c2.selectbox("Source", schools, key=f"esrc_{gt}",
+                            index=schools.index(g_src if g_src in schools else default_source(schools)))
+        e_targets = target_choices(schools, esrc)
+        etgt = c3.selectbox("Target", e_targets, key=f"etgt_{gt}",
+                            index=e_targets.index(g_tgt) if g_tgt in e_targets else 0)
         method = st.radio("Matcher", ["baseline", "judge"], horizontal=True,
                           format_func=lambda k: "Embeddings baseline" if k == "baseline"
                           else "LLM judge (one LLM call per row)")

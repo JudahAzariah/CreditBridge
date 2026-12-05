@@ -363,3 +363,12 @@ def test_extraction_score_counts_matches_fields_and_mistakes():
 def test_percentile_nearest_rank():
     assert benchmark.percentile([], 50) is None
     assert benchmark.percentile([5, 1, 3], 50) == 3 and benchmark.percentile(list(range(1, 11)), 90) == 9
+
+
+def test_guess_schools_reads_the_schools_off_a_ground_truth_file(demo_schools, tmp_path):
+    gt = tmp_path / "gt.csv"
+    gt.write_text("source_code,target_code,verified\nCSC-5,CS 010A,yes\nCSC-11,CS 061,yes\nCSC-21,NONE,yes\n",
+                  encoding="utf-8")
+    schools = ["Demo State University", "Demo Valley College"]
+    assert evaluate.guess_schools(gt, schools) == ("Demo Valley College", "Demo State University")
+    assert evaluate.guess_schools(gt, ["Demo Valley College"]) == ("Demo Valley College", None)

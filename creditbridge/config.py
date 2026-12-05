@@ -12,6 +12,10 @@ load_dotenv(ROOT / ".env")
 # --- LLM -------------------------------------------------------------------
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 MODEL = os.getenv("CREDITBRIDGE_MODEL", "claude-sonnet-5-5")
+# Seconds to wait for one API response, and how often the SDK retries connection errors,
+# rate limits and server errors (with backoff) before the app reports a failure.
+API_TIMEOUT = float(os.getenv("CREDITBRIDGE_API_TIMEOUT", "60"))
+API_RETRIES = int(os.getenv("CREDITBRIDGE_API_RETRIES", "2"))
 # USD per million tokens, used for cost logging. Defaults = Claude Sonnet 5.5 list price.
 PRICE_INPUT_PER_MTOK = float(os.getenv("CREDITBRIDGE_PRICE_IN", "2.0"))
 PRICE_OUTPUT_PER_MTOK = float(os.getenv("CREDITBRIDGE_PRICE_OUT", "10.0"))

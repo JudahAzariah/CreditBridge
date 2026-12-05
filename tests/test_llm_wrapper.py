@@ -56,3 +56,36 @@ def test_gives_up_after_two_bad_answers_and_logs_failure(real_mode, monkeypatch)
     with pytest.raises(llm.LLMError):
         _call()
     assert usage_log.all_calls()[0]["ok"] == 0
+
+
+# --- API failures become friendly LLMErrors ---------------------------------------
+import anthropic  # noqa: E402
+import httpx  # noqa: E402
+
+_REQ = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+
+
+def _status_error(cls, code):
+    return cls(f"error {code}", response=httpx.Response(code, request=_REQ), body=None)
+
+
+@pytest.mark.parametrize("exc, text", [
+    (anthropic.APIConnectionError(request=_REQ), "internet connection"),
+    (anthropic.APITimeoutError(request=_REQ), "did not answer"),
+    (_status_error(anthropic.AuthenticationError, 401), "API key was rejected"),
+    (_status_error(anthropic.RateLimitError, 429), "rate limiting"),
+    (_status_error(anthropic.InternalServerError, 500), "temporary problem"),
+])
+def test_api_errors_become_friendly_llm_errors(real_mode, monkeypatch, exc, text):
+    def boom(*a, **k):
+        raise exc
+    monkeypatch.setattr(llm, "_create", boom)
+    with pytest.raises(llm.LLMError, match=text):
+        _call()
+    assert usage_log.all_calls()[0]["ok"] == 0 and "API error" in usage_log.all_calls()[0]["note"]
+
+
+def test_client_has_a_timeout_and_retries(monkeypatch):
+    monkeypatch.setattr(config, "ANTHROPIC_API_KEY", "sk-ant-test-placeholder")
+    client = llm._client()
+    assert client.timeout == config.API_TIMEOUT and client.max_retries == config.API_RETRIES

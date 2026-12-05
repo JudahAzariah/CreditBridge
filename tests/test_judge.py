@@ -368,3 +368,20 @@ def test_block_search_finds_a_target_sequence_no_member_shortlisted(demo_schools
     with_search = sequence.build_blocks([a], catalog_ingest.load(src), catalog_ingest.load(tgt), tgt)
     assert without == [] and with_search
     assert {"CS 010A", "CS 010B", "CS 010C"} <= {t.code for t in with_search[0].target_courses}
+
+
+# --- one failing course does not sink the report ------------------------------------
+def test_a_failing_course_goes_to_an_advisor_and_the_rest_still_finish(demo_schools, monkeypatch):
+    src, tgt = demo_schools
+    real = judge.judge_match
+
+    def flaky(m, **kw):
+        if m.source_code == "CSC-5":
+            raise llm.LLMError("Could not reach the Claude API.")
+        return real(m, **kw)
+
+    monkeypatch.setattr(judge, "judge_match", flaky)
+    courses = [TranscriptCourse(code="CSC-5", title="P1"), TranscriptCourse(code="CSC-11", title="Assembly")]
+    out = judge.judge_transcript(courses, source_school=src, target_school=tgt)
+    assert out[0].status == "advisor" and "could not judge" in out[0].advisor_reason and not out[0].judged
+    assert out[1].status == "match"
