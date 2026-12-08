@@ -27,6 +27,26 @@ EVAL     baseline and judge vs. ASSIST · combination rows scored at block level
          every LLM call ──▶ usage.sqlite (tokens · $ · ms)
 ```
 
+## Project status (December 2026)
+
+| Proposal target | Result | Status |
+|---|---|---|
+| LLM judge beats the embeddings baseline | 73% vs 44% on 52 held-out courses, +29 points, p = 0.0003 | Met |
+| Under 10% confidently wrong | 2% held-out · 8% over all 74 courses | Met |
+| Under 60 s from upload to report | 20 of 20 transcripts · median 8.3 s (3.3 s warm) | Met |
+| Cost per run, before vs. after caching | $0.037 → $0.007 per transcript | Met |
+| 20 synthetic transcripts | 20 transcripts · 130 courses · extraction 130/130 exact | Met |
+| 150 ASSIST-labeled pairs | 86 rows · 74 courses | Partly |
+| CBU catalog + 20 spot-checks | Not started | Not yet |
+
+- **Weeks 1–2:** catalogs ingested and checked word for word, transcript extraction, embeddings
+  baseline, rules, LLM judge with verification and advisor routing, sequence blocks, 86 ASSIST
+  rows (UCR and CSUSB), held-out comparison (section 5).
+- **Week 3:** the app end to end, the 20-transcript benchmark with verdict caching and cost logs
+  (section 6), and hardening for live use: plain API error messages, timeouts and retries,
+  per-course failure isolation, remembered schools, background model warm-up (see Notes).
+- **Next:** final presentation (Dec 7), final report with error analysis (Dec 14).
+
 ## 1. Set up
 
 ```bash
